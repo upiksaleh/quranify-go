@@ -174,6 +174,7 @@ func (a *app) newRootCmd() *cobra.Command {
 		a.playCmd(),
 		a.playQuranifyCmd(),
 		a.themesCmd(),
+		a.cacheCmd(),
 	)
 	root.InitDefaultHelpCmd()
 	root.InitDefaultCompletionCmd()
