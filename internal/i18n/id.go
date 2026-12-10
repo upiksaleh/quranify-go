@@ -1,6 +1,12 @@
 package i18n
 
 var id = map[string]string{
+	"download.fail":                "gagal",
+	"download.lowDisk":             "Berhenti: ruang disk bebas di bawah --min-free-gb %g.",
+	"download.metaFailed":          "Gagal menulis meta.json: %v",
+	"download.ok":                  "selesai",
+	"download.skip":                "dilewati (sudah lengkap)",
+	"download.stopped":             "dihentikan",
 	"mp3quran.ambiguous":           "%q cocok dengan %d reciter; perjelas atau pakai id:",
 	"mp3quran.complete":            "lengkap",
 	"mp3quran.loadFailed":          "gagal memuat katalog MP3Quran",

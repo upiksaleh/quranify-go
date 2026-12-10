@@ -1,6 +1,12 @@
 package i18n
 
 var en = map[string]string{
+	"download.fail":                "failed",
+	"download.lowDisk":             "Stopping: free disk space is below --min-free-gb %g.",
+	"download.metaFailed":          "Could not write meta.json: %v",
+	"download.ok":                  "done",
+	"download.skip":                "skipped (already complete)",
+	"download.stopped":             "stopped",
 	"mp3quran.ambiguous":           "%q matches %d reciters; be more specific or use an id:",
 	"mp3quran.complete":            "complete",
 	"mp3quran.loadFailed":          "could not load the MP3Quran catalog",
