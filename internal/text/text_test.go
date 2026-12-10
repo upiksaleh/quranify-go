@@ -61,3 +61,21 @@ func mustWrite(t *testing.T, p, s string) {
 		t.Fatal(err)
 	}
 }
+
+func TestSplitBasmala(t *testing.T) {
+	c := Corpus{
+		{1, 1}:   "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+		{112, 1}: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ قُلْ هُوَ اللَّهُ أَحَدٌ",
+		{9, 1}:   "بَرَاءَةٌ مِّنَ اللَّهِ",
+	}
+	b, rest := c.SplitBasmala(Key{112, 1})
+	if b != c[Key{1, 1}] || rest != "قُلْ هُوَ اللَّهُ أَحَدٌ" {
+		t.Fatalf("%q / %q", b, rest)
+	}
+	if b, rest := c.SplitBasmala(Key{1, 1}); b != "" || rest != c[Key{1, 1}] {
+		t.Fatal("al-Fatihah keeps its first verse")
+	}
+	if b, _ := c.SplitBasmala(Key{9, 1}); b != "" {
+		t.Fatal("at-Tawbah has no basmala")
+	}
+}

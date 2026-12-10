@@ -207,3 +207,24 @@ func ParseMetadata(xml string) []SurahMeta {
 	}
 	return out
 }
+
+// SplitBasmala separates the basmala that Tanzil prepends to the first verse
+// of every surah except al-Fatihah and at-Tawbah. It returns the basmala (or
+// "") and the verse text without it.
+func (c Corpus) SplitBasmala(k Key) (string, string) {
+	verse := c[k]
+	if k.Ayah != 1 || k.Surah == 1 || k.Surah == 9 {
+		return "", verse
+	}
+	ref := strings.Fields(c[Key{1, 1}])
+	words := strings.Fields(verse)
+	if len(ref) == 0 || len(words) <= len(ref) {
+		return "", verse
+	}
+	for i, w := range ref {
+		if words[i] != w {
+			return "", verse
+		}
+	}
+	return strings.Join(words[:len(ref)], " "), strings.Join(words[len(ref):], " ")
+}
