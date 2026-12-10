@@ -347,13 +347,8 @@ func (e *Engine) SetAmbient(s AmbientSource) error {
 	}
 	e.mu.Lock()
 	defer e.mu.Unlock()
-	if !s.IsZero() && e.backend.Kind != "mpv" {
-		if b, ok := Detect("mpv"); ok && e.stopped {
-			e.closeSession()
-			e.backend, e.hasBack = b, true
-		} else {
-			return errors.New(i18n.T("ambient.needsMPV"))
-		}
+	if !s.IsZero() && (!e.hasBack || e.backend.Kind != "mpv") {
+		return errors.New(i18n.T("ambient.needsMPV"))
 	}
 	e.amb.setSource(s)
 	if !e.stopped && e.err == "" && !s.IsZero() && !e.amb.running() && e.mpv != nil {
