@@ -5,6 +5,7 @@ package player
 import (
 	"fmt"
 	"os/exec"
+	"path/filepath"
 	"runtime"
 	"strconv"
 	"strings"
@@ -43,21 +44,29 @@ func DetectAll() []Backend {
 	return out
 }
 
-// Detect returns the preferred backend, or the first installed one.
+// Detect returns the requested backend (by kind or program name, such as
+// "cvlc") when installed, or the first installed one when none is requested.
 func Detect(preferred string) (Backend, bool) {
 	all := DetectAll()
-	for _, b := range all {
-		if preferred != "" && b.Kind == preferred {
-			return b, true
+	want := strings.ToLower(strings.TrimSpace(preferred))
+	if want != "" && want != "auto" {
+		for _, b := range all {
+			if b.Kind == want || b.binary() == want {
+				return b, true
+			}
 		}
-	}
-	if preferred != "" && preferred != "auto" {
 		return Backend{}, false
 	}
 	if len(all) == 0 {
 		return Backend{}, false
 	}
 	return all[0], true
+}
+
+// binary is the program name of the backend ("vlc" or "cvlc", ...).
+func (b Backend) binary() string {
+	name := strings.ToLower(filepath.Base(b.Path))
+	return strings.TrimSuffix(name, strings.ToLower(filepath.Ext(name)))
 }
 
 // OSName is "Darwin", "Windows" or "Linux" (QURANIFY_FAKE_OS overrides it).
@@ -78,13 +87,15 @@ func OSName() string {
 	return "Linux"
 }
 
-// InstallHint is the install command for a backend on an OS.
+// InstallHint is the install command for a backend on an OS, with
+// alternatives after "# or:".
 func InstallHint(kind, osName string) string {
+	or := i18n.T("player.or")
 	hints := map[string][3]string{
-		"mpv":    {"brew install mpv", "winget install mpv   # or: scoop install mpv / choco install mpv", "sudo apt install mpv   # or: sudo dnf install mpv / sudo pacman -S mpv"},
-		"ffplay": {"brew install ffmpeg", "winget install ffmpeg   # or: scoop install ffmpeg", "sudo apt install ffmpeg"},
-		"mpg123": {"brew install mpg123", "scoop install mpg123   # or: choco install mpg123", "sudo apt install mpg123"},
-		"vlc":    {"brew install --cask vlc", "winget install VideoLAN.VLC   # or: scoop install vlc", "sudo apt install vlc"},
+		"mpv":    {"brew install mpv", "choco install mpv     # " + or + " scoop install mpv / winget install mpv", "sudo apt install mpv    # " + or + " sudo dnf install mpv / pacman -S mpv"},
+		"ffplay": {"brew install ffmpeg", "choco install ffmpeg  # " + or + " scoop install ffmpeg", "sudo apt install ffmpeg"},
+		"mpg123": {"brew install mpg123", "choco install mpg123  # " + or + " scoop install mpg123", "sudo apt install mpg123"},
+		"vlc":    {"brew install --cask vlc", "choco install vlc     # " + or + " scoop install vlc", "sudo apt install vlc"},
 	}
 	h, ok := hints[kind]
 	if !ok {
@@ -106,13 +117,13 @@ func InstallHints() string {
 	for _, k := range PreferredOrder {
 		lines = append(lines, i18n.T("player.hint."+k))
 		lines = append(lines, "  macOS:   "+InstallHint(k, "Darwin"))
-		lines = append(lines, "  Linux:   "+InstallHint(k, "Linux"))
+		lines = append(lines, "  Ubuntu:  "+InstallHint(k, "Linux"))
 		lines = append(lines, "  Windows: "+InstallHint(k, "Windows"))
 		lines = append(lines, "")
 	}
 	label := map[string]string{"Darwin": "macOS", "Windows": "Windows"}[osName]
 	if label == "" {
-		label = "Linux"
+		label = "Ubuntu/Linux"
 	}
 	lines = append(lines, i18n.T("player.detectedOS", label, InstallHint("mpv", osName)))
 	return strings.Join(lines, "\n")
