@@ -62,5 +62,8 @@ func (t Track) Title() string {
 
 // Label is a one-line description used in logs and lists.
 func (t Track) Label() string {
+	if t.Surah <= 0 {
+		return fmt.Sprintf("%s  ·  %s  (%s)", t.ReciterName, t.Title(), t.OriginLabel())
+	}
 	return fmt.Sprintf("%s  ·  %03d %s  (%s)", t.ReciterName, t.Surah, t.Title(), t.OriginLabel())
 }
