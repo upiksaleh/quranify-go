@@ -170,6 +170,7 @@ func (a *app) newRootCmd() *cobra.Command {
 		a.listQuranifyCmd(),
 		a.downloadCmd(),
 		a.textCmd(),
+		a.readCmd(),
 	)
 	root.InitDefaultHelpCmd()
 	root.InitDefaultCompletionCmd()
