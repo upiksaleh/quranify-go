@@ -47,7 +47,8 @@ func (a *app) runTUI(o *tuiOpts) error {
 	}
 	cat := theme.LoadCatalog(config.ThemesDir())
 	var detected *theme.Kind
-	if a.settings.ThemeAuto || strings.EqualFold(strings.TrimSpace(a.settings.Theme), "auto") {
+	wantsAuto := a.settings.ThemeAuto || strings.EqualFold(strings.TrimSpace(a.settings.Theme), "auto")
+	if wantsAuto && a.theme == "" && strings.TrimSpace(themeEnv()) == "" {
 		detected = theme.DetectTerminalKind()
 	}
 	res := theme.Resolve(a.theme, themeEnv(), a.settings, detected, cat)

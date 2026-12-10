@@ -10,8 +10,6 @@ import (
 	"strings"
 
 	"github.com/BurntSushi/toml"
-	"github.com/charmbracelet/lipgloss"
-	"golang.org/x/term"
 
 	"github.com/upiksaleh/quranify-go/internal/config"
 	"github.com/upiksaleh/quranify-go/internal/i18n"
@@ -691,20 +689,46 @@ func KindFromCOLORFGBG(v string) (Kind, bool) {
 	return Dark, true
 }
 
-// DetectTerminalKind asks the terminal for its background color (OSC 11),
+// KindFromOSC11 reads the background from an OSC 11 reply
+// ("rgb:RRRR/GGGG/BBBB"): light when the relative luminance is at least 0.5.
+func KindFromOSC11(reply string) (Kind, bool) {
+	i := strings.Index(reply, "rgb:")
+	if i < 0 {
+		return Dark, false
+	}
+	parts := strings.Split(reply[i+4:], "/")
+	if len(parts) < 3 {
+		return Dark, false
+	}
+	var c [3]float64
+	for j := range 3 {
+		h := parts[j]
+		end := 0
+		for end < len(h) && strings.ContainsRune("0123456789abcdefABCDEF", rune(h[end])) {
+			end++
+		}
+		h = h[:end]
+		n, err := strconv.ParseUint(h, 16, 32)
+		if err != nil {
+			return Dark, false
+		}
+		digits := min(max(len(h), 1), 4)
+		c[j] = float64(n) / float64(uint32(1)<<(4*digits)-1)
+	}
+	if 0.2126*c[0]+0.7152*c[1]+0.0722*c[2] >= 0.5 {
+		return Light, true
+	}
+	return Dark, true
+}
+
+// DetectTerminalKind asks the terminal for its background colour (OSC 11),
 // falling back to COLORFGBG. It returns nil when unknown.
 func DetectTerminalKind() *Kind {
-	if v := os.Getenv("COLORFGBG"); v != "" {
-		if k, ok := KindFromCOLORFGBG(v); ok {
-			return &k
-		}
+	if k, ok := queryOSC11(); ok {
+		return &k
 	}
-	if !term.IsTerminal(int(os.Stdin.Fd())) || !term.IsTerminal(int(os.Stdout.Fd())) {
-		return nil
+	if k, ok := KindFromCOLORFGBG(os.Getenv("COLORFGBG")); ok {
+		return &k
 	}
-	k := Dark
-	if !lipgloss.HasDarkBackground() {
-		k = Light
-	}
-	return &k
+	return nil
 }
