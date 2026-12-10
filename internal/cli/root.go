@@ -149,7 +149,7 @@ func (a *app) newRootCmd() *cobra.Command {
 		Short:         i18n.T("cmd.root.short"),
 		Long:          i18n.T("cmd.root.long"),
 		Example:       i18n.T("cmd.root.examples"),
-		Version:       buildinfo.String(),
+		Version:       buildinfo.Full(),
 		SilenceUsage:  true,
 		SilenceErrors: true,
 		PersistentPreRunE: func(cmd *cobra.Command, _ []string) error {
@@ -159,7 +159,7 @@ func (a *app) newRootCmd() *cobra.Command {
 	rootTUI := &tuiOpts{}
 	root.RunE = func(*cobra.Command, []string) error { return a.runTUI(rootTUI) }
 	a.tuiFlags(root, rootTUI)
-	root.SetVersionTemplate("{{.Version}}\n")
+	root.SetVersionTemplate("quranify {{.Version}}\n")
 	f := root.PersistentFlags()
 	f.StringVar(&a.lang, "ui-lang", "", i18n.T("flag.lang"))
 	f.BoolVar(&a.offline, "offline", false, i18n.T("flag.offline"))
