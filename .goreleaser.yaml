@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://goreleaser.com/static/schema.json
+version: 2
+
+project_name: quranify
+
+builds:
+  - id: quranify
+    main: ./cmd/quranify
+    binary: quranify
+    env:
+      - CGO_ENABLED=0
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w
+      - -X github.com/upiksaleh/quranify-go/internal/buildinfo.Version={{ .Tag }}
+      - -X github.com/upiksaleh/quranify-go/internal/buildinfo.Commit={{ .ShortCommit }}
+      - -X github.com/upiksaleh/quranify-go/internal/buildinfo.Date={{ .Date }}
+    mod_timestamp: "{{ .CommitTimestamp }}"
+
+archives:
+  - id: quranify
+    ids: [quranify]
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    name_template: "quranify_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - README.md
+      - LICENSE
+      - CHANGELOG.md
+
+checksum:
+  name_template: "checksums.txt"
+  algorithm: sha256
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+
+release:
+  github:
+    owner: upiksaleh
+    name: quranify-go
+  prerelease: auto
