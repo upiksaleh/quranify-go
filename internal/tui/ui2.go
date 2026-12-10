@@ -10,11 +10,11 @@ import (
 
 	"github.com/rivo/uniseg"
 
-	"github.com/ohp1x/saleh-cli/internal/httpx"
-	"github.com/ohp1x/saleh-cli/internal/player"
-	"github.com/ohp1x/saleh-cli/internal/quranify"
-	"github.com/ohp1x/saleh-cli/internal/rtl"
-	"github.com/ohp1x/saleh-cli/internal/theme"
+	"github.com/upiksaleh/quranify-go/internal/httpx"
+	"github.com/upiksaleh/quranify-go/internal/player"
+	"github.com/upiksaleh/quranify-go/internal/quranify"
+	"github.com/upiksaleh/quranify-go/internal/rtl"
+	"github.com/upiksaleh/quranify-go/internal/theme"
 )
 
 // putArabic writes a visual Arabic line; ayah markers are gold.

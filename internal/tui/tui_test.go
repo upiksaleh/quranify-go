@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ohp1x/saleh-cli/internal/config"
-	"github.com/ohp1x/saleh-cli/internal/i18n"
-	"github.com/ohp1x/saleh-cli/internal/quranify"
+	"github.com/upiksaleh/quranify-go/internal/config"
+	"github.com/upiksaleh/quranify-go/internal/i18n"
+	"github.com/upiksaleh/quranify-go/internal/quranify"
 )
 
 func testCatalog() *quranify.Catalog {

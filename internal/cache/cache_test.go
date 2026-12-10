@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ohp1x/saleh-cli/internal/httpx"
+	"github.com/upiksaleh/quranify-go/internal/httpx"
 )
 
 func TestFetchCachesRevalidatesAndServesStale(t *testing.T) {

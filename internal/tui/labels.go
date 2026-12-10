@@ -1,7 +1,7 @@
 // Package tui is the full-screen terminal interface.
 package tui
 
-import "github.com/ohp1x/saleh-cli/internal/i18n"
+import "github.com/upiksaleh/quranify-go/internal/i18n"
 
 // isID reports whether the interface is in Indonesian.
 func isID() bool { return i18n.Current() == i18n.ID }

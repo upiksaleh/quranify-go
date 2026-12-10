@@ -11,17 +11,17 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/ohp1x/saleh-cli/internal/config"
-	"github.com/ohp1x/saleh-cli/internal/download"
-	"github.com/ohp1x/saleh-cli/internal/library"
-	"github.com/ohp1x/saleh-cli/internal/mp3quran"
-	"github.com/ohp1x/saleh-cli/internal/names"
-	"github.com/ohp1x/saleh-cli/internal/player"
-	"github.com/ohp1x/saleh-cli/internal/quranify"
-	"github.com/ohp1x/saleh-cli/internal/rtl"
-	"github.com/ohp1x/saleh-cli/internal/text"
-	"github.com/ohp1x/saleh-cli/internal/theme"
-	"github.com/ohp1x/saleh-cli/internal/track"
+	"github.com/upiksaleh/quranify-go/internal/config"
+	"github.com/upiksaleh/quranify-go/internal/download"
+	"github.com/upiksaleh/quranify-go/internal/library"
+	"github.com/upiksaleh/quranify-go/internal/mp3quran"
+	"github.com/upiksaleh/quranify-go/internal/names"
+	"github.com/upiksaleh/quranify-go/internal/player"
+	"github.com/upiksaleh/quranify-go/internal/quranify"
+	"github.com/upiksaleh/quranify-go/internal/rtl"
+	"github.com/upiksaleh/quranify-go/internal/text"
+	"github.com/upiksaleh/quranify-go/internal/theme"
+	"github.com/upiksaleh/quranify-go/internal/track"
 )
 
 // Tab is a main section or the full-screen reader.

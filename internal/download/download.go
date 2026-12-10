@@ -13,12 +13,12 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/ohp1x/saleh-cli/internal/config"
-	"github.com/ohp1x/saleh-cli/internal/httpx"
-	"github.com/ohp1x/saleh-cli/internal/i18n"
-	"github.com/ohp1x/saleh-cli/internal/mp3quran"
-	"github.com/ohp1x/saleh-cli/internal/names"
-	"github.com/ohp1x/saleh-cli/internal/policy"
+	"github.com/upiksaleh/quranify-go/internal/config"
+	"github.com/upiksaleh/quranify-go/internal/httpx"
+	"github.com/upiksaleh/quranify-go/internal/i18n"
+	"github.com/upiksaleh/quranify-go/internal/mp3quran"
+	"github.com/upiksaleh/quranify-go/internal/names"
+	"github.com/upiksaleh/quranify-go/internal/policy"
 )
 
 // FolderName is "<reciter id>_<moshaf id>_<slug>", e.g.

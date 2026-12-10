@@ -9,10 +9,10 @@ import (
 	"github.com/spf13/cobra"
 	"golang.org/x/term"
 
-	"github.com/ohp1x/saleh-cli/internal/i18n"
-	"github.com/ohp1x/saleh-cli/internal/quran"
-	"github.com/ohp1x/saleh-cli/internal/rtl"
-	"github.com/ohp1x/saleh-cli/internal/text"
+	"github.com/upiksaleh/quranify-go/internal/i18n"
+	"github.com/upiksaleh/quranify-go/internal/quran"
+	"github.com/upiksaleh/quranify-go/internal/rtl"
+	"github.com/upiksaleh/quranify-go/internal/text"
 )
 
 func termWidth() int {

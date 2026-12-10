@@ -11,10 +11,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/ohp1x/saleh-cli/internal/cache"
-	"github.com/ohp1x/saleh-cli/internal/httpx"
-	"github.com/ohp1x/saleh-cli/internal/names"
-	"github.com/ohp1x/saleh-cli/internal/policy"
+	"github.com/upiksaleh/quranify-go/internal/cache"
+	"github.com/upiksaleh/quranify-go/internal/httpx"
+	"github.com/upiksaleh/quranify-go/internal/names"
+	"github.com/upiksaleh/quranify-go/internal/policy"
 )
 
 // Site constants.

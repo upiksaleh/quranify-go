@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ohp1x/saleh-cli/internal/mp3quran"
-	"github.com/ohp1x/saleh-cli/internal/track"
+	"github.com/upiksaleh/quranify-go/internal/mp3quran"
+	"github.com/upiksaleh/quranify-go/internal/track"
 )
 
 func tracks(n int) []track.Track {

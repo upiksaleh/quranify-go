@@ -5,8 +5,8 @@ import (
 	"math"
 	"strings"
 
-	"github.com/ohp1x/saleh-cli/internal/mp3quran"
-	"github.com/ohp1x/saleh-cli/internal/names"
+	"github.com/upiksaleh/quranify-go/internal/mp3quran"
+	"github.com/upiksaleh/quranify-go/internal/names"
 )
 
 // NameThreshold is the minimum similarity for a name-only match that is

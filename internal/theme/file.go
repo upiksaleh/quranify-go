@@ -13,8 +13,8 @@ import (
 	"github.com/charmbracelet/lipgloss"
 	"golang.org/x/term"
 
-	"github.com/ohp1x/saleh-cli/internal/config"
-	"github.com/ohp1x/saleh-cli/internal/i18n"
+	"github.com/upiksaleh/quranify-go/internal/config"
+	"github.com/upiksaleh/quranify-go/internal/i18n"
 )
 
 const maxDepth = 4

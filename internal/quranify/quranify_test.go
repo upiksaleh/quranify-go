@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ohp1x/saleh-cli/internal/mp3quran"
+	"github.com/upiksaleh/quranify-go/internal/mp3quran"
 )
 
 func testCatalog() *Catalog {

@@ -9,11 +9,11 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/ohp1x/saleh-cli/internal/cache"
-	"github.com/ohp1x/saleh-cli/internal/i18n"
-	"github.com/ohp1x/saleh-cli/internal/mp3quran"
-	"github.com/ohp1x/saleh-cli/internal/quranify"
-	"github.com/ohp1x/saleh-cli/internal/rtl"
+	"github.com/upiksaleh/quranify-go/internal/cache"
+	"github.com/upiksaleh/quranify-go/internal/i18n"
+	"github.com/upiksaleh/quranify-go/internal/mp3quran"
+	"github.com/upiksaleh/quranify-go/internal/quranify"
+	"github.com/upiksaleh/quranify-go/internal/rtl"
 )
 
 func (a *app) printJSON(v any) error {

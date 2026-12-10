@@ -5,8 +5,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/ohp1x/saleh-cli/internal/names"
-	"github.com/ohp1x/saleh-cli/internal/rtl"
+	"github.com/upiksaleh/quranify-go/internal/names"
+	"github.com/upiksaleh/quranify-go/internal/rtl"
 )
 
 // palKindType is what a palette entry does.

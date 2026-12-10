@@ -7,9 +7,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/ohp1x/saleh-cli/internal/player"
-	"github.com/ohp1x/saleh-cli/internal/theme"
-	"github.com/ohp1x/saleh-cli/internal/track"
+	"github.com/upiksaleh/quranify-go/internal/player"
+	"github.com/upiksaleh/quranify-go/internal/theme"
+	"github.com/upiksaleh/quranify-go/internal/track"
 )
 
 // subCells are the sub-cell progress glyphs, indexed by eighths filled.

@@ -8,7 +8,7 @@ import (
 	"github.com/muesli/termenv"
 	"github.com/rivo/uniseg"
 
-	"github.com/ohp1x/saleh-cli/internal/theme"
+	"github.com/upiksaleh/quranify-go/internal/theme"
 )
 
 // Mod is a set of text attributes.

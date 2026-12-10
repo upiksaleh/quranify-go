@@ -7,11 +7,11 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/ohp1x/saleh-cli/internal/download"
-	"github.com/ohp1x/saleh-cli/internal/mp3quran"
-	"github.com/ohp1x/saleh-cli/internal/policy"
-	"github.com/ohp1x/saleh-cli/internal/quran"
-	"github.com/ohp1x/saleh-cli/internal/track"
+	"github.com/upiksaleh/quranify-go/internal/download"
+	"github.com/upiksaleh/quranify-go/internal/mp3quran"
+	"github.com/upiksaleh/quranify-go/internal/policy"
+	"github.com/upiksaleh/quranify-go/internal/quran"
+	"github.com/upiksaleh/quranify-go/internal/track"
 )
 
 // StreamURL is the MP3Quran URL of a surah ({server}NNN.mp3).

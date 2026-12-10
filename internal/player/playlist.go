@@ -3,8 +3,8 @@ package player
 import (
 	"math/rand/v2"
 
-	"github.com/ohp1x/saleh-cli/internal/i18n"
-	"github.com/ohp1x/saleh-cli/internal/track"
+	"github.com/upiksaleh/quranify-go/internal/i18n"
+	"github.com/upiksaleh/quranify-go/internal/track"
 )
 
 // RepeatMode controls what happens when a track ends.

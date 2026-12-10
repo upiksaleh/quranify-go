@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ohp1x/saleh-cli/internal/config"
+	"github.com/upiksaleh/quranify-go/internal/config"
 )
 
 func TestReshape(t *testing.T) {

@@ -9,7 +9,7 @@ import (
 	"github.com/charmbracelet/lipgloss"
 	"github.com/mattn/go-runewidth"
 
-	"github.com/ohp1x/saleh-cli/internal/config"
+	"github.com/upiksaleh/quranify-go/internal/config"
 )
 
 func envOf(m map[string]string) func(string) string { return func(k string) string { return m[k] } }

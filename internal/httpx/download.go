@@ -10,7 +10,7 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/ohp1x/saleh-cli/internal/policy"
+	"github.com/upiksaleh/quranify-go/internal/policy"
 )
 
 // DownloadStatus is the outcome of a single file download.

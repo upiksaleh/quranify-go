@@ -6,10 +6,10 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/ohp1x/saleh-cli/internal/quranify"
-	"github.com/ohp1x/saleh-cli/internal/rtl"
-	"github.com/ohp1x/saleh-cli/internal/theme"
-	"github.com/ohp1x/saleh-cli/internal/track"
+	"github.com/upiksaleh/quranify-go/internal/quranify"
+	"github.com/upiksaleh/quranify-go/internal/rtl"
+	"github.com/upiksaleh/quranify-go/internal/theme"
+	"github.com/upiksaleh/quranify-go/internal/track"
 )
 
 func icon(i theme.Icon) string { return theme.Glyph(i) }

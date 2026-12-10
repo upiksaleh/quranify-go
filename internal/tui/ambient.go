@@ -4,8 +4,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/ohp1x/saleh-cli/internal/player"
-	"github.com/ohp1x/saleh-cli/internal/theme"
+	"github.com/upiksaleh/quranify-go/internal/player"
+	"github.com/upiksaleh/quranify-go/internal/theme"
 )
 
 // ambientFileIndex is the "choose local file" row of the ambient menu.

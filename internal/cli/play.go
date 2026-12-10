@@ -9,13 +9,13 @@ import (
 	"github.com/spf13/cobra"
 	"golang.org/x/term"
 
-	"github.com/ohp1x/saleh-cli/internal/config"
-	"github.com/ohp1x/saleh-cli/internal/i18n"
-	"github.com/ohp1x/saleh-cli/internal/mp3quran"
-	"github.com/ohp1x/saleh-cli/internal/names"
-	"github.com/ohp1x/saleh-cli/internal/player"
-	"github.com/ohp1x/saleh-cli/internal/quranify"
-	"github.com/ohp1x/saleh-cli/internal/track"
+	"github.com/upiksaleh/quranify-go/internal/config"
+	"github.com/upiksaleh/quranify-go/internal/i18n"
+	"github.com/upiksaleh/quranify-go/internal/mp3quran"
+	"github.com/upiksaleh/quranify-go/internal/names"
+	"github.com/upiksaleh/quranify-go/internal/player"
+	"github.com/upiksaleh/quranify-go/internal/quranify"
+	"github.com/upiksaleh/quranify-go/internal/track"
 )
 
 // ambientOpts are the background sound flags shared by both play commands.

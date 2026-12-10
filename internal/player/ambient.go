@@ -9,9 +9,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/ohp1x/saleh-cli/internal/cache"
-	"github.com/ohp1x/saleh-cli/internal/config"
-	"github.com/ohp1x/saleh-cli/internal/i18n"
+	"github.com/upiksaleh/quranify-go/internal/cache"
+	"github.com/upiksaleh/quranify-go/internal/config"
+	"github.com/upiksaleh/quranify-go/internal/i18n"
 )
 
 // DefaultAmbientVolume is the initial background volume in percent.
@@ -19,7 +19,7 @@ const DefaultAmbientVolume = 15
 
 // DefaultAmbientBaseURL hosts the preset loops. Override it with
 // SALEH_AMBIENT_URL.
-const DefaultAmbientBaseURL = "https://raw.githubusercontent.com/ohp1x/quranify-rs/main/data/ambient/"
+const DefaultAmbientBaseURL = "https://raw.githubusercontent.com/upiksaleh/quranify-rs/main/data/ambient/"
 
 // Preset is a built-in background sound.
 type Preset string

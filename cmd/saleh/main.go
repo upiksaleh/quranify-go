@@ -5,7 +5,7 @@ package main
 import (
 	"os"
 
-	"github.com/ohp1x/saleh-cli/internal/cli"
+	"github.com/upiksaleh/quranify-go/internal/cli"
 )
 
 func main() {

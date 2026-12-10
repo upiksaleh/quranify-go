@@ -6,9 +6,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/ohp1x/saleh-cli/internal/mpris"
-	"github.com/ohp1x/saleh-cli/internal/player"
-	"github.com/ohp1x/saleh-cli/internal/track"
+	"github.com/upiksaleh/quranify-go/internal/mpris"
+	"github.com/upiksaleh/quranify-go/internal/player"
+	"github.com/upiksaleh/quranify-go/internal/track"
 )
 
 // mediaMsg is a command from the desktop media controls.

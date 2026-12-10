@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/ohp1x/saleh-cli/internal/names"
-	"github.com/ohp1x/saleh-cli/internal/player"
+	"github.com/upiksaleh/quranify-go/internal/names"
+	"github.com/upiksaleh/quranify-go/internal/player"
 )
 
 // keyEv is a key press: code is a single character or a named key ("up",

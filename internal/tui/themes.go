@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"path/filepath"
 
-	"github.com/ohp1x/saleh-cli/internal/theme"
+	"github.com/upiksaleh/quranify-go/internal/theme"
 )
 
 // themePick is the open theme picker.

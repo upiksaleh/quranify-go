@@ -15,11 +15,11 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/ohp1x/saleh-cli/internal/buildinfo"
-	"github.com/ohp1x/saleh-cli/internal/config"
-	"github.com/ohp1x/saleh-cli/internal/i18n"
-	"github.com/ohp1x/saleh-cli/internal/rtl"
-	"github.com/ohp1x/saleh-cli/internal/theme"
+	"github.com/upiksaleh/quranify-go/internal/buildinfo"
+	"github.com/upiksaleh/quranify-go/internal/config"
+	"github.com/upiksaleh/quranify-go/internal/i18n"
+	"github.com/upiksaleh/quranify-go/internal/rtl"
+	"github.com/upiksaleh/quranify-go/internal/theme"
 )
 
 // Exit codes.

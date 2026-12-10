@@ -8,7 +8,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/ohp1x/saleh-cli/internal/i18n"
+	"github.com/upiksaleh/quranify-go/internal/i18n"
 )
 
 var forbiddenHosts = map[string]bool{

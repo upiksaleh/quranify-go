@@ -7,10 +7,10 @@ import (
 	"sort"
 	"strconv"
 
-	"github.com/ohp1x/saleh-cli/internal/cache"
-	"github.com/ohp1x/saleh-cli/internal/i18n"
-	"github.com/ohp1x/saleh-cli/internal/quran"
-	"github.com/ohp1x/saleh-cli/internal/track"
+	"github.com/upiksaleh/quranify-go/internal/cache"
+	"github.com/upiksaleh/quranify-go/internal/i18n"
+	"github.com/upiksaleh/quranify-go/internal/quran"
+	"github.com/upiksaleh/quranify-go/internal/track"
 )
 
 // Status of a stream resolution.

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/ohp1x/saleh-cli/internal/config"
+	"github.com/upiksaleh/quranify-go/internal/config"
 )
 
 // MaxRecent is the history length.

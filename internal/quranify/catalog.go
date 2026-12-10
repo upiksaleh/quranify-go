@@ -16,15 +16,15 @@ import (
 	"sync"
 	"time"
 
-	"github.com/ohp1x/saleh-cli/internal/cache"
-	"github.com/ohp1x/saleh-cli/internal/config"
-	"github.com/ohp1x/saleh-cli/internal/i18n"
-	"github.com/ohp1x/saleh-cli/internal/names"
+	"github.com/upiksaleh/quranify-go/internal/cache"
+	"github.com/upiksaleh/quranify-go/internal/config"
+	"github.com/upiksaleh/quranify-go/internal/i18n"
+	"github.com/upiksaleh/quranify-go/internal/names"
 )
 
 // DefaultCatalogURL is the published catalog snapshot. Override it with
 // SALEH_CATALOG_URL.
-const DefaultCatalogURL = "https://raw.githubusercontent.com/ohp1x/quranify-rs/main/data/quranify_catalog.json"
+const DefaultCatalogURL = "https://raw.githubusercontent.com/upiksaleh/quranify-rs/main/data/quranify_catalog.json"
 
 // CatalogTTL is how long the catalog is used before it is revalidated.
 const CatalogTTL = 24 * time.Hour

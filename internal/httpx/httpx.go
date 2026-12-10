@@ -13,8 +13,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/ohp1x/saleh-cli/internal/buildinfo"
-	"github.com/ohp1x/saleh-cli/internal/policy"
+	"github.com/upiksaleh/quranify-go/internal/buildinfo"
+	"github.com/upiksaleh/quranify-go/internal/policy"
 )
 
 // MaxRetries is the number of attempts for each request.

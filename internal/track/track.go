@@ -4,8 +4,8 @@ package track
 import (
 	"fmt"
 
-	"github.com/ohp1x/saleh-cli/internal/i18n"
-	"github.com/ohp1x/saleh-cli/internal/policy"
+	"github.com/upiksaleh/quranify-go/internal/i18n"
+	"github.com/upiksaleh/quranify-go/internal/policy"
 )
 
 // Origin is where a track's audio comes from.

@@ -1,4 +1,4 @@
-module github.com/ohp1x/saleh-cli
+module github.com/upiksaleh/quranify-go
 
 go 1.27.3
 
