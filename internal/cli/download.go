@@ -10,15 +10,15 @@ import (
 	"github.com/spf13/cobra"
 	"golang.org/x/term"
 
-	"github.com/ohp1x/saleh/internal/cache"
-	"github.com/ohp1x/saleh/internal/config"
-	"github.com/ohp1x/saleh/internal/download"
-	"github.com/ohp1x/saleh/internal/httpx"
-	"github.com/ohp1x/saleh/internal/i18n"
-	"github.com/ohp1x/saleh/internal/mp3quran"
-	"github.com/ohp1x/saleh/internal/names"
-	"github.com/ohp1x/saleh/internal/quranify"
-	"github.com/ohp1x/saleh/internal/text"
+	"github.com/ohp1x/saleh-cli/internal/cache"
+	"github.com/ohp1x/saleh-cli/internal/config"
+	"github.com/ohp1x/saleh-cli/internal/download"
+	"github.com/ohp1x/saleh-cli/internal/httpx"
+	"github.com/ohp1x/saleh-cli/internal/i18n"
+	"github.com/ohp1x/saleh-cli/internal/mp3quran"
+	"github.com/ohp1x/saleh-cli/internal/names"
+	"github.com/ohp1x/saleh-cli/internal/quranify"
+	"github.com/ohp1x/saleh-cli/internal/text"
 )
 
 // outDir resolves and creates the output folder.

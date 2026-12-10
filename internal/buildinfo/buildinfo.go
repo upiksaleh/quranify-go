@@ -3,7 +3,7 @@ package buildinfo
 
 import "runtime/debug"
 
-// Version is overridden with -ldflags "-X github.com/ohp1x/saleh/internal/buildinfo.Version=v1.2.3".
+// Version is overridden with -ldflags "-X github.com/ohp1x/saleh-cli/internal/buildinfo.Version=v1.2.3".
 var Version = "dev"
 
 // String returns the version, falling back to the module version recorded by
@@ -20,5 +20,5 @@ func String() string {
 
 // UserAgent is sent with every HTTP request.
 func UserAgent() string {
-	return "saleh/" + String() + " (Quran CLI; +https://github.com/ohp1x/saleh)"
+	return "saleh/" + String() + " (Quran CLI; +https://github.com/ohp1x/saleh-cli)"
 }

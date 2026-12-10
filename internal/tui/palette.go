@@ -6,8 +6,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/ohp1x/saleh/internal/names"
-	"github.com/ohp1x/saleh/internal/rtl"
+	"github.com/ohp1x/saleh-cli/internal/names"
+	"github.com/ohp1x/saleh-cli/internal/rtl"
 )
 
 const paletteMax = 60

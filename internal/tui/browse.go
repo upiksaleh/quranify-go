@@ -6,12 +6,12 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/ohp1x/saleh/internal/i18n"
-	"github.com/ohp1x/saleh/internal/library"
-	"github.com/ohp1x/saleh/internal/names"
-	"github.com/ohp1x/saleh/internal/quranify"
-	"github.com/ohp1x/saleh/internal/rtl"
-	"github.com/ohp1x/saleh/internal/theme"
+	"github.com/ohp1x/saleh-cli/internal/i18n"
+	"github.com/ohp1x/saleh-cli/internal/library"
+	"github.com/ohp1x/saleh-cli/internal/names"
+	"github.com/ohp1x/saleh-cli/internal/quranify"
+	"github.com/ohp1x/saleh-cli/internal/rtl"
+	"github.com/ohp1x/saleh-cli/internal/theme"
 )
 
 // ViewKind identifies what a browse list shows.

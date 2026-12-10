@@ -8,9 +8,9 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/ohp1x/saleh/internal/i18n"
-	"github.com/ohp1x/saleh/internal/quranify"
-	"github.com/ohp1x/saleh/internal/text"
+	"github.com/ohp1x/saleh-cli/internal/i18n"
+	"github.com/ohp1x/saleh-cli/internal/quranify"
+	"github.com/ohp1x/saleh-cli/internal/text"
 )
 
 func TestFitColumns(t *testing.T) {

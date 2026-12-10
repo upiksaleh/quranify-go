@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/ohp1x/saleh/internal/player"
-	"github.com/ohp1x/saleh/internal/quran"
-	"github.com/ohp1x/saleh/internal/rtl"
-	"github.com/ohp1x/saleh/internal/theme"
+	"github.com/ohp1x/saleh-cli/internal/player"
+	"github.com/ohp1x/saleh-cli/internal/quran"
+	"github.com/ohp1x/saleh-cli/internal/rtl"
+	"github.com/ohp1x/saleh-cli/internal/theme"
 )
 
 // shortTime formats seconds as m:ss or h:mm:ss.

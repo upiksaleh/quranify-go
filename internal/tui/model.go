@@ -7,17 +7,17 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/ohp1x/saleh/internal/config"
-	"github.com/ohp1x/saleh/internal/download"
-	"github.com/ohp1x/saleh/internal/i18n"
-	"github.com/ohp1x/saleh/internal/library"
-	"github.com/ohp1x/saleh/internal/mp3quran"
-	"github.com/ohp1x/saleh/internal/player"
-	"github.com/ohp1x/saleh/internal/quranify"
-	"github.com/ohp1x/saleh/internal/rtl"
-	"github.com/ohp1x/saleh/internal/text"
-	"github.com/ohp1x/saleh/internal/theme"
-	"github.com/ohp1x/saleh/internal/track"
+	"github.com/ohp1x/saleh-cli/internal/config"
+	"github.com/ohp1x/saleh-cli/internal/download"
+	"github.com/ohp1x/saleh-cli/internal/i18n"
+	"github.com/ohp1x/saleh-cli/internal/library"
+	"github.com/ohp1x/saleh-cli/internal/mp3quran"
+	"github.com/ohp1x/saleh-cli/internal/player"
+	"github.com/ohp1x/saleh-cli/internal/quranify"
+	"github.com/ohp1x/saleh-cli/internal/rtl"
+	"github.com/ohp1x/saleh-cli/internal/text"
+	"github.com/ohp1x/saleh-cli/internal/theme"
+	"github.com/ohp1x/saleh-cli/internal/track"
 )
 
 // Section is a top-level screen.

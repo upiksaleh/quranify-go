@@ -6,11 +6,11 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/ohp1x/saleh/internal/config"
-	"github.com/ohp1x/saleh/internal/i18n"
-	"github.com/ohp1x/saleh/internal/rtl"
-	"github.com/ohp1x/saleh/internal/text"
-	"github.com/ohp1x/saleh/internal/theme"
+	"github.com/ohp1x/saleh-cli/internal/config"
+	"github.com/ohp1x/saleh-cli/internal/i18n"
+	"github.com/ohp1x/saleh-cli/internal/rtl"
+	"github.com/ohp1x/saleh-cli/internal/text"
+	"github.com/ohp1x/saleh-cli/internal/theme"
 )
 
 func onOff(b bool) string {

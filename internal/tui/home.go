@@ -5,8 +5,8 @@ import (
 
 	"fmt"
 
-	"github.com/ohp1x/saleh/internal/rtl"
-	"github.com/ohp1x/saleh/internal/theme"
+	"github.com/ohp1x/saleh-cli/internal/rtl"
+	"github.com/ohp1x/saleh-cli/internal/theme"
 )
 
 const cardH = 2

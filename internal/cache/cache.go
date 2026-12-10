@@ -17,8 +17,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/ohp1x/saleh/internal/config"
-	"github.com/ohp1x/saleh/internal/httpx"
+	"github.com/ohp1x/saleh-cli/internal/config"
+	"github.com/ohp1x/saleh-cli/internal/httpx"
 )
 
 // Forever disables expiry.

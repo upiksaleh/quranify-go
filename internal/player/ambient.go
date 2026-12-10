@@ -9,9 +9,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/ohp1x/saleh/internal/cache"
-	"github.com/ohp1x/saleh/internal/config"
-	"github.com/ohp1x/saleh/internal/i18n"
+	"github.com/ohp1x/saleh-cli/internal/cache"
+	"github.com/ohp1x/saleh-cli/internal/config"
+	"github.com/ohp1x/saleh-cli/internal/i18n"
 )
 
 // DefaultAmbientVolume is the initial background volume in percent.

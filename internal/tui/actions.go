@@ -10,16 +10,16 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/ohp1x/saleh/internal/cache"
-	"github.com/ohp1x/saleh/internal/download"
-	"github.com/ohp1x/saleh/internal/httpx"
-	"github.com/ohp1x/saleh/internal/i18n"
-	"github.com/ohp1x/saleh/internal/mp3quran"
-	"github.com/ohp1x/saleh/internal/player"
-	"github.com/ohp1x/saleh/internal/quran"
-	"github.com/ohp1x/saleh/internal/quranify"
-	"github.com/ohp1x/saleh/internal/text"
-	"github.com/ohp1x/saleh/internal/track"
+	"github.com/ohp1x/saleh-cli/internal/cache"
+	"github.com/ohp1x/saleh-cli/internal/download"
+	"github.com/ohp1x/saleh-cli/internal/httpx"
+	"github.com/ohp1x/saleh-cli/internal/i18n"
+	"github.com/ohp1x/saleh-cli/internal/mp3quran"
+	"github.com/ohp1x/saleh-cli/internal/player"
+	"github.com/ohp1x/saleh-cli/internal/quran"
+	"github.com/ohp1x/saleh-cli/internal/quranify"
+	"github.com/ohp1x/saleh-cli/internal/text"
+	"github.com/ohp1x/saleh-cli/internal/track"
 )
 
 // ---- messages ----

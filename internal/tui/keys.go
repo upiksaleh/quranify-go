@@ -6,9 +6,9 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/ohp1x/saleh/internal/names"
-	"github.com/ohp1x/saleh/internal/player"
-	"github.com/ohp1x/saleh/internal/quran"
+	"github.com/ohp1x/saleh-cli/internal/names"
+	"github.com/ohp1x/saleh-cli/internal/player"
+	"github.com/ohp1x/saleh-cli/internal/quran"
 )
 
 func (m *Model) onKey(k tea.KeyMsg) tea.Cmd {

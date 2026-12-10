@@ -3,8 +3,8 @@ package tui
 import (
 	"fmt"
 
-	"github.com/ohp1x/saleh/internal/mpris"
-	"github.com/ohp1x/saleh/internal/player"
+	"github.com/ohp1x/saleh-cli/internal/mpris"
+	"github.com/ohp1x/saleh-cli/internal/player"
 )
 
 type mediaMsg mpris.Command

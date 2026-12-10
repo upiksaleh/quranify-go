@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/ohp1x/saleh/internal/theme"
+	"github.com/ohp1x/saleh-cli/internal/theme"
 )
 
 // modal draws a framed box and returns its inner area.

@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"sync"
 
-	"github.com/ohp1x/saleh/internal/config"
-	"github.com/ohp1x/saleh/internal/i18n"
+	"github.com/ohp1x/saleh-cli/internal/config"
+	"github.com/ohp1x/saleh-cli/internal/i18n"
 )
 
 // Verse is one ayah with its translations.

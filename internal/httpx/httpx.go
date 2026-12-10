@@ -13,8 +13,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/ohp1x/saleh/internal/buildinfo"
-	"github.com/ohp1x/saleh/internal/policy"
+	"github.com/ohp1x/saleh-cli/internal/buildinfo"
+	"github.com/ohp1x/saleh-cli/internal/policy"
 )
 
 // MaxRetries is the number of attempts for each request.

@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ohp1x/saleh/internal/mp3quran"
+	"github.com/ohp1x/saleh-cli/internal/mp3quran"
 )
 
 func TestPlanRunAndMeta(t *testing.T) {

@@ -9,7 +9,7 @@ import (
 	"github.com/muesli/termenv"
 	"github.com/rivo/uniseg"
 
-	"github.com/ohp1x/saleh/internal/theme"
+	"github.com/ohp1x/saleh-cli/internal/theme"
 )
 
 // Sty is a comparable cell style.

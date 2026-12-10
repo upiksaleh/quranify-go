@@ -13,12 +13,12 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/ohp1x/saleh/internal/config"
-	"github.com/ohp1x/saleh/internal/httpx"
-	"github.com/ohp1x/saleh/internal/i18n"
-	"github.com/ohp1x/saleh/internal/mp3quran"
-	"github.com/ohp1x/saleh/internal/names"
-	"github.com/ohp1x/saleh/internal/policy"
+	"github.com/ohp1x/saleh-cli/internal/config"
+	"github.com/ohp1x/saleh-cli/internal/httpx"
+	"github.com/ohp1x/saleh-cli/internal/i18n"
+	"github.com/ohp1x/saleh-cli/internal/mp3quran"
+	"github.com/ohp1x/saleh-cli/internal/names"
+	"github.com/ohp1x/saleh-cli/internal/policy"
 )
 
 // FolderName is "<reciter id>_<moshaf id>_<slug>", e.g.

@@ -25,12 +25,12 @@ Requirements:
 - If mpv is missing, MP3Quran and local audio can play through `ffplay`, `mpg123` or `vlc`, with fewer controls.
 
 ```sh
-go install github.com/ohp1x/saleh/cmd/saleh@latest
+go install github.com/ohp1x/saleh-cli/cmd/saleh@latest
 # or, from a checkout
 go build -o saleh ./cmd/saleh
 ```
 
-To stamp a version, build with `-ldflags "-X github.com/ohp1x/saleh/internal/buildinfo.Version=v1.0.0"`.
+To stamp a version, build with `-ldflags "-X github.com/ohp1x/saleh-cli/internal/buildinfo.Version=v1.0.0"`.
 
 ## Quick start
 

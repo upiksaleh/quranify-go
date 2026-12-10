@@ -5,7 +5,7 @@ package main
 import (
 	"os"
 
-	"github.com/ohp1x/saleh/internal/cli"
+	"github.com/ohp1x/saleh-cli/internal/cli"
 )
 
 func main() {

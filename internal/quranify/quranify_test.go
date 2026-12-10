@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ohp1x/saleh/internal/mp3quran"
+	"github.com/ohp1x/saleh-cli/internal/mp3quran"
 )
 
 func testCatalog() *Catalog {

@@ -11,10 +11,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/ohp1x/saleh/internal/cache"
-	"github.com/ohp1x/saleh/internal/httpx"
-	"github.com/ohp1x/saleh/internal/names"
-	"github.com/ohp1x/saleh/internal/policy"
+	"github.com/ohp1x/saleh-cli/internal/cache"
+	"github.com/ohp1x/saleh-cli/internal/httpx"
+	"github.com/ohp1x/saleh-cli/internal/names"
+	"github.com/ohp1x/saleh-cli/internal/policy"
 )
 
 // Site constants.

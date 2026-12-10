@@ -6,8 +6,8 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/ohp1x/saleh/internal/download"
-	"github.com/ohp1x/saleh/internal/player"
+	"github.com/ohp1x/saleh-cli/internal/download"
+	"github.com/ohp1x/saleh-cli/internal/player"
 )
 
 // Init starts loading the catalog and the clock.

@@ -1,4 +1,4 @@
-module github.com/ohp1x/saleh
+module github.com/ohp1x/saleh-cli
 
 go 1.27.3
 

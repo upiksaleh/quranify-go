@@ -13,7 +13,7 @@ import (
 
 	"golang.org/x/text/unicode/norm"
 
-	"github.com/ohp1x/saleh/internal/i18n"
+	"github.com/ohp1x/saleh-cli/internal/i18n"
 )
 
 func stripMarks(s string) string {

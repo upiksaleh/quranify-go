@@ -1,7 +1,7 @@
 // Package quran holds the fixed metadata of the 114 surahs.
 package quran
 
-import "github.com/ohp1x/saleh/internal/i18n"
+import "github.com/ohp1x/saleh-cli/internal/i18n"
 
 // Surah is the metadata of one surah.
 type Surah struct {

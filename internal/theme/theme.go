@@ -11,7 +11,7 @@ import (
 	"github.com/charmbracelet/lipgloss"
 	"github.com/muesli/termenv"
 
-	"github.com/ohp1x/saleh/internal/i18n"
+	"github.com/ohp1x/saleh-cli/internal/i18n"
 )
 
 // Profile is the terminal color capability.
