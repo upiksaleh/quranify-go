@@ -5,6 +5,7 @@ package download
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -120,6 +121,9 @@ func nonNil(s []int) []int {
 type Counts struct {
 	OK, Skipped, Failed, Stopped, Total int
 	Bytes                               int64
+	// Halted is set when the run stopped itself because free disk space
+	// ran low.
+	Halted bool
 }
 
 // EventKind identifies progress events.
@@ -202,10 +206,10 @@ func Run(ctx context.Context, jobs []Job, opt Options) Counts {
 					st = httpx.Stopped
 				case !diskOK():
 					if !lowDisk.Swap(true) {
-						emit(Event{Kind: EventLog, Message: i18n.T("download.lowDisk", opt.MinFreeGB)})
+						emit(Event{Kind: EventLog, Message: i18n.T("download.lowDiskRun")})
 					}
 					cancel()
-					st = httpx.Stopped
+					st, err = httpx.Stopped, errors.New(i18n.T("download.diskShort"))
 				default:
 					emit(Event{Kind: EventStarted, Index: i})
 					st, written, err = httpx.Download(ctx, job.URL, job.Path, 0, func(n, total int64) {
@@ -234,6 +238,7 @@ func Run(ctx context.Context, jobs []Job, opt Options) Counts {
 	}
 	close(queue)
 	wg.Wait()
+	counts.Halted = lowDisk.Load()
 	type folderInfo struct {
 		r      *mp3quran.Reciter
 		m      *mp3quran.Moshaf

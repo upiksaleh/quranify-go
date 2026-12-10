@@ -255,7 +255,7 @@ func (a *app) runDownload(cmd *cobra.Command, o downloadOpts) error {
 	p := newProgress(a, jobs)
 	counts := download.Run(ctx, jobs, download.Options{Workers: workers, MinFreeGB: minFree, Progress: p.event})
 	p.finish()
-	if ctx.Err() != nil && counts.Stopped > 0 {
+	if (ctx.Err() != nil || counts.Halted) && counts.Stopped > 0 {
 		a.println(i18n.T("download.interrupted"))
 	}
 	a.println(rule())

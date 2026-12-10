@@ -62,6 +62,8 @@ var en = map[string]string{
 	"download.files":                "%d/%d files",
 	"download.interrupted":          "Stopped. Run the same command again to continue.",
 	"download.lowDisk":              "Stopping: free disk space is below --min-free-gb %g.",
+	"download.lowDiskRun":           "Stopping: free disk space fell below the --min-free-gb threshold.",
+	"download.diskShort":            "low disk space",
 	"download.metaFailed":           "Could not write meta.json: %v",
 	"download.missing":              "%s moshaf %d: surah %s not available.",
 	"download.needTarget":           "Specify --reciter and/or --collection, or --text.",
