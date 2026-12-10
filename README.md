@@ -1,8 +1,8 @@
-# saleh
+# quranify-go
 
 A terminal Quran companion written in Go. Browse reciters, surahs and collections, stream or download recitations, read the Arabic text with translations, and do it all from a full-screen terminal interface or from scriptable commands.
 
-saleh is a Go port of [quranify-rs](https://github.com/ohp1x/quranify-rs) with every feature of the original plus the improvements listed under [Differences from quranify-rs](#differences-from-quranify-rs).
+quranify-go is a Go port of [quranify-rs](https://github.com/upiksaleh/quranify-rs) with every feature of the original plus the improvements listed under [Differences from quranify-rs](#differences-from-quranify-rs).
 
 - **Full-screen interface**: Home, Reciter, Surah, Collections, Library and Settings sections, a play queue, a command palette, a reader that follows the recitation, and mouse support.
 - **Streaming**: MP3Quran streams, plus Quranify streams for personal listening. Quranify audio is never written to disk.
@@ -25,28 +25,28 @@ Requirements:
 - If mpv is missing, MP3Quran and local audio can play through `ffplay`, `mpg123` or `vlc`, with fewer controls.
 
 ```sh
-go install github.com/ohp1x/saleh-cli/cmd/saleh@latest
+go install github.com/upiksaleh/quranify-go/cmd/quranify@latest
 # or, from a checkout
-go build -o saleh ./cmd/saleh
+go build -o quranify ./cmd/quranify
 ```
 
-To stamp a version, build with `-ldflags "-X github.com/ohp1x/saleh-cli/internal/buildinfo.Version=v1.0.0"`.
+To stamp a version, build with `-ldflags "-X github.com/upiksaleh/quranify-go/internal/buildinfo.Version=v1.0.0"`.
 
 ## Quick start
 
 ```sh
-saleh                                    # open the full-screen interface
-saleh --ui-lang id                       # the same, in Indonesian
-saleh list-qari alafasy                  # find MP3Quran reciters
-saleh play --reciter alafasy --surah 1   # play from the command line
-saleh read 36 --ayah 1-12                # read verses with a translation
+quranify                                    # open the full-screen interface
+quranify --ui-lang id                       # the same, in Indonesian
+quranify list-qari alafasy                  # find MP3Quran reciters
+quranify play --reciter alafasy --surah 1   # play from the command line
+quranify read 36 --ayah 1-12                # read verses with a translation
 ```
 
 ## Commands
 
 | Command | What it does |
 | --- | --- |
-| `saleh`, `saleh tui` | Open the full-screen interface. Accepts `--backend` and `--ao`. |
+| `quranify`, `quranify tui` | Open the full-screen interface. Accepts `--backend` and `--ao`. |
 | `list-qari [query]` | List or search MP3Quran reciters. Flags: `--lang eng\|ar`, `--complete`, `--json`, `--refresh`. |
 | `list-quranify [type]` | List Quranify catalog metadata (reciters, surahs, collections, reciter-collections, stories, languages, help, blog, stats). Flags: `--map`, `--json`, `--refresh`. `--map` shows how the catalog maps to MP3Quran. |
 | `download` | Download MP3Quran audio to `<out>/audio/<reciter>_<moshaf>_<slug>/NNN.mp3` with `meta.json`. Flags: `--reciter` (repeatable), `--moshaf`, `--all-moshafs`, `--surah 1,36,67-114`, `--collection`, `--out`, `--workers`, `--min-free-gb`, `--lang`, `--text`. Rerunning resumes; Ctrl+C stops cleanly. |
@@ -66,29 +66,27 @@ Exit codes: `0` success, `1` error, `2` usage error, `3` content needs a Quranif
 
 | Flag | Environment | Meaning |
 | --- | --- | --- |
-| `--ui-lang en\|id` | `SALEH_LANG` | Interface language. Defaults to English. |
-| `--offline` | `SALEH_OFFLINE=1` | Use cached data only and never touch the network. Streams and downloads are refused, local files still play. |
-| `--theme` | `SALEH_THEME` | Theme id, name or `.toml` path. |
-| `--no-mouse` | `SALEH_MOUSE=0` | Leave the mouse to the terminal so text can be selected. |
-| `--no-media-controls` | `SALEH_MEDIA_CONTROLS=0` | Do not register MPRIS media controls. |
-| `--no-rtl-shaping` | `SALEH_RTL=0` | For terminals that already shape Arabic. |
-| `--arabic-script` | `SALEH_ARABIC_SCRIPT` | `simple`, `simple-clean` or `uthmani`. |
-| `--no-harakat` | `SALEH_HARAKAT=0` | Hide vowel marks. |
-| `--ayah-marker` | `SALEH_AYAH_MARKER` | `paren` (١) or `ornament` ﴿١﴾. |
+| `--ui-lang en\|id` | `QURANIFY_LANG` | Interface language. Defaults to English. |
+| `--offline` | `QURANIFY_OFFLINE=1` | Use cached data only and never touch the network. Streams and downloads are refused, local files still play. |
+| `--theme` | `QURANIFY_THEME` | Theme id, name or `.toml` path. |
+| `--no-mouse` | `QURANIFY_MOUSE=0` | Leave the mouse to the terminal so text can be selected. |
+| `--no-media-controls` | `QURANIFY_MEDIA_CONTROLS=0` | Do not register MPRIS media controls. |
+| `--no-rtl-shaping` | `QURANIFY_RTL=0` | For terminals that already shape Arabic. |
+| `--arabic-script` | `QURANIFY_ARABIC_SCRIPT` | `simple`, `simple-clean` or `uthmani`. |
+| `--no-harakat` | `QURANIFY_HARAKAT=0` | Hide vowel marks. |
+| `--ayah-marker` | `QURANIFY_AYAH_MARKER` | `paren` (١) or `ornament` ﴿١﴾. |
 
 Other environment variables:
 
-- `SALEH_CONFIG_DIR` and `SALEH_CACHE_DIR` move the config and cache folders.
-- `SALEH_CATALOG_URL` and `SALEH_AMBIENT_URL` point to other catalog and background-sound sources.
-- `SALEH_COLORS` forces a colour profile: `truecolor`, `256`, `16` or `mono`. `NO_COLOR` is respected.
-- `SALEH_ICONS=ascii` uses ASCII icons.
-- `SALEH_TERM_BIDI` declares that the terminal handles bidirectional text.
-
-Every `SALEH_*` variable also accepts the old `QURANIFY_*` name.
+- `QURANIFY_CONFIG_DIR` and `QURANIFY_CACHE_DIR` move the config and cache folders.
+- `QURANIFY_CATALOG_URL` and `QURANIFY_AMBIENT_URL` point to other catalog and background-sound sources.
+- `QURANIFY_COLORS` forces a colour profile: `truecolor`, `256`, `16` or `mono`. `NO_COLOR` is respected.
+- `QURANIFY_ICONS=ascii` uses ASCII icons.
+- `QURANIFY_TERM_BIDI` declares that the terminal handles bidirectional text.
 
 ## The interface
 
-Run `saleh` in a terminal of at least 40×12. The layout adapts to four width classes, and the player bar uses six, five or one row depending on the height.
+Run `quranify` in a terminal of at least 40×12. The layout adapts to four width classes, and the player bar uses six, five or one row depending on the height.
 
 | Keys | Action |
 | --- | --- |
@@ -128,7 +126,7 @@ Following the active verse is an estimate. It is based on each verse's length an
 
 **Mouse.** Click to select, and click again or double-click to open. The wheel scrolls the list under the pointer. Drag the progress bar to seek, and use the player bar buttons. Hold Shift to select text, or start with `--no-mouse`.
 
-**Media keys.** On Linux, saleh registers as an MPRIS player, so desktop media keys, the system media panel and `playerctl` can control it: play, pause, stop, next, previous, seek, position, volume and quit.
+**Media keys.** On Linux, quranify registers as an MPRIS player, so desktop media keys, the system media panel and `playerctl` can control it: play, pause, stop, next, previous, seek, position, volume and quit.
 
 **Collections › MP3Quran.** Search the reciters, keep only complete moshafs (`l`), mark surahs with `Space` or a range with `e`, and download with `d` (`D` downloads the whole moshaf). Progress appears under Library › Downloads.
 
@@ -136,7 +134,7 @@ Following the active verse is an estimate. It is based on each verse's length an
 
 ## Data, caching and offline use
 
-Catalogs are fetched when they are needed and kept in the cache folder: `$XDG_CACHE_HOME/saleh`, or the platform equivalent.
+Catalogs are fetched when they are needed and kept in the cache folder: `$XDG_CACHE_HOME/quranify-go`, or the platform equivalent.
 
 | Data | Source | Refreshed |
 | --- | --- | --- |
@@ -153,19 +151,19 @@ How the cache behaves:
 - When the network fails, the cached copy is used and marked as stale.
 - With `--offline`, only the cache is used.
 
-`saleh cache info` shows what is cached and how old it is.
+`quranify cache info` shows what is cached and how old it is.
 
 **Audio policy.**
 
 - Quranify media is only streamed, with mpv's cache held in memory, and is never downloaded.
-- saleh never calls the private Quranify API.
+- quranify never calls the private Quranify API.
 - Downloads come from MP3Quran.
 
 ## Configuration
 
-Settings live in `$XDG_CONFIG_HOME/saleh/settings.json`, favourites and history in `library.json`, and custom themes in `themes/*.toml`. On first run, settings, library and themes from quranify-rs (`~/.config/quranify-dl`) are imported.
+Settings live in `$XDG_CONFIG_HOME/quranify-go/settings.json`, favourites and history in `library.json`, and custom themes in `themes/*.toml`. On first run, settings, library and themes from quranify-rs (`~/.config/quranify-dl`) are imported.
 
-**Themes.** Six themes are built in. A custom theme is a TOML file in `themes/`; its id is the file name. It extends another theme (up to four levels) and overrides colour tokens, and an invalid file never stops saleh from starting: problems become warnings in the theme picker, in a notice at start-up and in `saleh themes`, which also reports text contrast below 4.5:1.
+**Themes.** Six themes are built in. A custom theme is a TOML file in `themes/`; its id is the file name. It extends another theme (up to four levels) and overrides colour tokens, and an invalid file never stops quranify from starting: problems become warnings in the theme picker, in a notice at start-up and in `quranify themes`, which also reports text contrast below 4.5:1.
 
 ```toml
 [meta]
@@ -212,7 +210,7 @@ go test ./...
 
 Code layout:
 
-- `cmd/saleh` is the entry point.
+- `cmd/quranify` is the entry point.
 - `internal/cli` holds the commands.
 - `internal/tui` is the interface.
 - `internal/player` handles playback.
