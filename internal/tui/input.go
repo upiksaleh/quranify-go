@@ -17,12 +17,16 @@ type keyEv struct {
 	code  string
 	ctrl  bool
 	shift bool
+	// media is a terminal media key (see media.FromKey); code is empty then.
+	media string
 }
 
 func key(c string) keyEv { return keyEv{code: c} }
 
 // isChar reports whether the key is one printable character.
-func (k keyEv) isChar() bool { return !k.ctrl && len([]rune(k.code)) == 1 }
+// Modifiers are ignored here, as in the reference implementation: Ctrl+A in
+// a text field types "a".
+func (k keyEv) isChar() bool { return len([]rune(k.code)) == 1 }
 
 func (m *Model) markStatusStale() { m.lastStatus = time.Now().Add(-time.Second) }
 
@@ -47,6 +51,9 @@ func (m *Model) onKey(k keyEv) {
 			}
 			return
 		}
+	}
+	if k.media != "" {
+		m.mediaKey(k.media)
 		return
 	}
 	if m.input != nil {

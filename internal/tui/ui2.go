@@ -508,13 +508,17 @@ func (m *Model) drawHelp(buf *Buffer, full Rect, hits *Hits) {
 	}
 	var lines [][]styledText
 	osLabel := tr("mati", "off")
-	if m.media.want {
-		osLabel = m.media.label()
+	if m.mediaWant {
+		osLabel = m.mediaStatus.Label(isID())
+	}
+	termLabel := tr("tidak tersedia di terminal ini", "not available in this terminal")
+	if m.kbMedia {
+		termLabel = tr("protokol kitty aktif", "kitty protocol on")
 	}
 	th := theme.Current()
 	for _, kv := range [][2]string{
 		{tr("Media OS", "OS media"), osLabel},
-		{tr("Media terminal", "Terminal media"), tr("tidak tersedia di terminal ini", "not available in this terminal")},
+		{tr("Media terminal", "Terminal media"), termLabel},
 		{tr("Tema", "Theme"), fmt.Sprintf("%s %s · %s · Ctrl+T", th.Name, th.Kind.Icon(), theme.CurrentProfile().Label())},
 	} {
 		lines = append(lines, []styledText{{padTo(kv[0], 18), on(theme.Dim, theme.Bg2)}, {kv[1], on(theme.Dim, theme.Bg2)}})

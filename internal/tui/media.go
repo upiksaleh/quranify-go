@@ -2,76 +2,65 @@ package tui
 
 import (
 	"fmt"
-	"runtime"
 	"strings"
 	"time"
 
-	"github.com/upiksaleh/quranify-go/internal/mpris"
+	"github.com/upiksaleh/quranify-go/internal/media"
 	"github.com/upiksaleh/quranify-go/internal/player"
 	"github.com/upiksaleh/quranify-go/internal/track"
 )
 
-// mediaMsg is a command from the desktop media controls.
-type mediaMsg mpris.Command
-
-// mediaControls bridges playback to the desktop media controls (MPRIS).
-type mediaControls struct {
-	want bool
-	srv  *mpris.Server
-	err  error
-	on   bool
-}
-
-func mediaBackend() string {
-	switch runtime.GOOS {
-	case "darwin":
-		return "Now Playing"
-	case "windows":
-		return "SMTC"
-	}
-	return "MPRIS"
-}
-
-func (c *mediaControls) label() string {
-	switch {
-	case !c.on:
-		return tr("mati", "off")
-	case c.err != nil:
-		reason := strings.SplitN(c.err.Error(), "\n", 2)[0]
-		return tr("tidak tersedia ("+reason+")", "unavailable ("+reason+")")
-	}
-	return tr("aktif · ", "active · ") + mediaBackend()
-}
-
-// sync starts or stops the bridge to follow the setting and publishes the
-// current state.
-func (c *mediaControls) sync(m *Model) {
-	if c.want != c.on {
-		c.stop()
-		if c.want {
-			c.srv, c.err = mpris.Start("quranify", func(cmd mpris.Command) { m.send(mediaMsg(cmd)) })
+// syncMedia follows the media controls setting, runs the OS event loop once,
+// applies the commands that arrived and advances the interface. Called once
+// per frame on the main goroutine; the order matches the reference
+// implementation: restart, pump, drain, tick, publish.
+func (m *Model) syncMedia() {
+	if m.mediaWant != m.bridgeOn {
+		// Release the old registration before making a new one.
+		m.bridge.Close()
+		m.bridge = media.NewOff()
+		if m.mediaWant {
+			m.bridge = media.Start(isID())
 		}
-		c.on = c.want
+		m.bridgeOn = m.mediaWant
 	}
-	if c.on && c.srv != nil {
-		c.srv.Update(m.nowPlaying())
+	m.bridge.SetLanguage(isID())
+	m.bridge.Pump()
+	for _, c := range m.bridge.Drain() {
+		m.mediaCmd(c)
 	}
+	m.tick()
+	if m.bridgeOn {
+		m.bridge.Publish(m.nowPlaying())
+	}
+	m.mediaStatus = m.bridge.Status()
 }
 
-func (c *mediaControls) stop() {
-	if c.srv != nil {
-		c.srv.Close()
+// closeMedia marks playback stopped and unregisters from the OS.
+func (m *Model) closeMedia() {
+	m.bridge.Close()
+	m.bridge = media.NewOff()
+	m.bridgeOn = false
+}
+
+// mediaKey runs a terminal media key (kitty keyboard protocol). Keys only
+// count while the protocol is active, as in the reference implementation.
+func (m *Model) mediaKey(name string) {
+	if !m.kbMedia {
+		return
 	}
-	c.srv, c.err, c.on = nil, nil, false
+	if c, ok := media.FromKey(name); ok {
+		m.mediaCmd(c)
+	}
 }
 
 // nowPlaying is the metadata for the OS: title "number · Latin · Arabic",
 // artist the reciter, album the riwayah or moshaf (or the stream origin).
-func (m *Model) nowPlaying() mpris.State {
-	st := mpris.State{Status: mpris.Stopped}
+// No media URL is published.
+func (m *Model) nowPlaying() media.NowPlaying {
 	tk, ok := m.currentTrack()
 	if !ok {
-		return st
+		return media.Idle()
 	}
 	latin, arabic := tk.SurahName, tk.SurahNameAr
 	if s := m.cat.Surah(tk.Surah); s != nil {
@@ -98,41 +87,34 @@ func (m *Model) nowPlaying() mpris.State {
 			album = "MP3Quran"
 		}
 	}
-	st.TrackID = fmt.Sprintf("%d_%d_%d_%d", tk.ReciterID, tk.MoshafID, tk.Surah, m.ctl.Playlist.Index)
-	st.Title, st.Artist, st.Album = title, tk.ReciterName, album
-	st.CanNext = m.ctl.Playlist.Index+1 < m.queueLen()
-	st.CanPrev = m.ctl.Playlist.Index > 0
+	np := media.NowPlaying{Title: title, Artist: tk.ReciterName, Album: album, State: media.Stopped}
 	if s := m.status; s != nil {
 		switch s.State {
 		case player.Playing:
-			st.Status = mpris.Playing
+			np.State = media.Playing
 		case player.Paused:
-			st.Status = mpris.Paused
+			np.State = media.Paused
 		}
-		if s.HasDur {
-			st.Length = s.Duration
-		}
-		if s.HasPos {
-			st.Position = s.Position
-		}
-		st.Volume = float64(s.Volume) / 100
+		np.Duration, np.HasDuration = s.Duration, s.HasDur
+		np.Position, np.HasPosition = s.Position, s.HasPos
+		np.Volume, np.HasVolume = s.Volume, true
 		if s.Muted {
-			st.Volume = 0
+			np.Volume = 0
 		}
 	}
-	return st
+	return np
 }
 
-// mediaCmd runs a command from the media controls.
-func (m *Model) mediaCmd(c mediaMsg) {
+// mediaCmd runs a command from the OS media controls or a media key.
+func (m *Model) mediaCmd(c media.Cmd) {
 	var state player.State = -1
 	if m.ctl != nil {
 		state = m.ctl.Engine.Status().State
 	}
-	switch c.Name {
-	case "playpause":
+	switch c.Kind {
+	case media.Toggle:
 		m.playerCmd(CtrlPlay)
-	case "play":
+	case media.Play:
 		switch state {
 		case player.Paused:
 			m.ctl.Engine.SetPause(false)
@@ -140,30 +122,35 @@ func (m *Model) mediaCmd(c mediaMsg) {
 		default:
 			m.playerCmd(CtrlPlay)
 		}
-	case "pause":
+	case media.Pause:
 		if state == player.Playing {
 			m.ctl.Engine.SetPause(true)
 		}
-	case "next":
+	case media.Next:
 		m.playerCmd(CtrlNext)
-	case "previous":
+	case media.Prev:
 		m.playerCmd(CtrlPrev)
-	case "stop":
+	case media.Stop:
 		m.playerCmd(CtrlStop)
-	case "seek":
+	case media.SeekBy:
 		if m.ctl != nil {
-			m.ctl.Engine.Seek(c.Arg)
+			m.ctl.Engine.Seek(c.Secs)
 		}
-	case "position":
+	case media.SetPosition:
 		if m.ctl != nil {
-			m.ctl.Engine.SeekTo(max(c.Arg, 0))
+			m.ctl.Engine.SeekTo(max(c.Secs, 0))
 		}
-	case "volume":
+	case media.SetVolume:
 		if m.ctl != nil {
-			m.ctl.Engine.SetVolume(int(c.Arg*100 + 0.5))
+			m.ctl.Engine.SetVolume(c.Vol)
 		}
-	case "quit":
-		m.quit = true
+	case media.VolumeBy:
+		if m.ctl != nil {
+			m.ctl.Engine.AdjustVolume(c.Vol)
+		}
+	case media.ToggleMute:
+		m.toggleMute()
 	}
+	// refresh the status on the next frame
 	m.lastStatus = time.Now().Add(-time.Second)
 }

@@ -9,7 +9,8 @@ import (
 	"time"
 	"unicode"
 
-	tea "github.com/charmbracelet/bubbletea"
+	tea "charm.land/bubbletea/v2"
+	"github.com/upiksaleh/quranify-go/internal/media"
 
 	"github.com/upiksaleh/quranify-go/internal/config"
 	"github.com/upiksaleh/quranify-go/internal/download"
@@ -375,7 +376,11 @@ type Model struct {
 	quit        bool
 	hits        *Hits
 	mouse       bool
-	media       mediaControls
+	mediaWant   bool
+	bridge      *media.Bridge
+	bridgeOn    bool
+	mediaStatus media.Status
+	kbMedia     bool
 	themes      *theme.Catalog
 	themeID     string
 	themePick   *themePick
@@ -433,7 +438,8 @@ func New(o Options) *Model {
 		messageAt:  time.Now(),
 		send:       func(tea.Msg) {},
 	}
-	m.media.want = o.MediaControls
+	m.mediaWant = o.MediaControls
+	m.bridge = media.NewOff()
 	m.qari.marked = map[int64]bool{}
 	m.surah.marked = map[int]bool{}
 	m.text = textState{surah: 1, follow: true, showArabic: true, showID: true, cursor: -1}
@@ -1629,8 +1635,8 @@ func (m *Model) settingValue(i int) string {
 	case "theme_auto":
 		return onOff(s.ThemeAuto)
 	case "media_controls":
-		if m.media.want {
-			return m.media.label()
+		if m.mediaWant {
+			return m.mediaStatus.Label(isID())
 		}
 		return onOff(false)
 	}
@@ -1681,8 +1687,8 @@ func (m *Model) activateSetting() {
 		}
 		return
 	case "media_controls":
-		m.media.want = !m.media.want
-		s.MediaControls = m.media.want
+		m.mediaWant = !m.mediaWant
+		s.MediaControls = m.mediaWant
 		m.applySettings()
 		return
 	case "out_dir", "min_free_gb":
@@ -1730,13 +1736,13 @@ func (m *Model) activateSetting() {
 
 // shutdown stops downloads and the player.
 func (m *Model) shutdown() {
+	m.closeMedia()
 	if m.queue.cancel != nil {
 		m.queue.cancel()
 	}
 	if m.ctl != nil {
 		m.ctl.Engine.Close()
 	}
-	m.media.stop()
 }
 
 // ---- ayah estimate ----
