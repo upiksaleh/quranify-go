@@ -38,7 +38,11 @@ func WriteBundle(ctx context.Context, outDir string, translationIDs []string, lo
 	}
 	arabic := Parse(uthRaw)
 	for _, script := range []string{"simple", "simple-clean"} {
-		log(i18n.T("text.fetchingScript", script))
+		label := i18n.T("text.scriptSimple")
+		if script == "simple-clean" {
+			label = i18n.T("text.scriptSimpleClean")
+		}
+		log(i18n.T("text.fetchingScript", label))
 		raw, err := FetchScript(ctx, script)
 		if err != nil {
 			log(i18n.T("text.scriptFailed", script, err))

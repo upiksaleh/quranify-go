@@ -45,11 +45,6 @@ func defaultTranslations(s config.Settings) []string {
 }
 
 func (a *app) writeText(cmd *cobra.Command, out string, ids []string) error {
-	for _, id := range ids {
-		if _, ok := text.TranslationLabel(id); !ok {
-			return usageErr("text.unknownTranslation", id)
-		}
-	}
 	if _, err := text.WriteBundle(cmd.Context(), out, ids, func(m string) { a.println(m) }); err != nil {
 		return failWrap("text.loadFailed", err)
 	}
@@ -172,7 +167,7 @@ func (a *app) runDownload(cmd *cobra.Command, o downloadOpts) error {
 			for _, c := range qf.SurahCollections {
 				slugs = append(slugs, c.Slug)
 			}
-			a.warnf("%s", i18n.T("quranify.collectionNotFound", o.collection))
+			a.warnf("%s", i18n.T("download.collectionNotFound", o.collection))
 			a.warnf("%s", i18n.T("download.slugs", strings.Join(slugs, ", ")))
 			return silent(ExitError)
 		}

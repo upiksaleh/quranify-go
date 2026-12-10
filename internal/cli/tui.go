@@ -2,9 +2,14 @@ package cli
 
 import (
 	"context"
+	"errors"
+	"fmt"
 	"os"
 	"strings"
+	"syscall"
+	"unicode"
 
+	tea "charm.land/bubbletea/v2"
 	"github.com/spf13/cobra"
 	"golang.org/x/term"
 
@@ -38,8 +43,15 @@ func (a *app) tuiFlags(cmd *cobra.Command, o *tuiOpts) {
 }
 
 func (a *app) runTUI(o *tuiOpts) error {
-	if !term.IsTerminal(int(os.Stdin.Fd())) || !term.IsTerminal(int(os.Stdout.Fd())) {
-		return failErr("tui.needsTerminal")
+	// Like the original, input may come from the controlling terminal when
+	// stdin is redirected; only a missing terminal is an error.
+	if !term.IsTerminal(int(os.Stdin.Fd())) {
+		in, out, err := tea.OpenTTY()
+		if err != nil {
+			return failErr("tui.unsupported", osErrorText(err))
+		}
+		in.Close()
+		out.Close()
 	}
 	qcat, err := a.loadQuranify(context.Background(), false)
 	if err != nil {
@@ -53,7 +65,7 @@ func (a *app) runTUI(o *tuiOpts) error {
 	}
 	res := theme.Resolve(a.theme, themeEnv(), a.settings, detected, cat)
 	theme.SetCurrent(res.Theme)
-	return tui.Run(tui.Options{
+	err = tui.Run(tui.Options{
 		Settings:      a.settings,
 		Overrides:     a.overrides,
 		RTL:           a.rtl,
@@ -66,4 +78,22 @@ func (a *app) runTUI(o *tuiOpts) error {
 		MediaControls: config.Resolve(a.noMediaControls, "MEDIA_CONTROLS", a.settings.MediaControls),
 		Notices:       res.Warnings,
 	})
+	if err != nil {
+		return failErr("tui.failed", err)
+	}
+	return nil
+}
+
+// osErrorText describes a system error the way the original prints one:
+// "No such device or address (os error 6)".
+func osErrorText(err error) string {
+	var errno syscall.Errno
+	if errors.As(err, &errno) {
+		text := []rune(errno.Error())
+		if len(text) > 0 {
+			text[0] = unicode.ToUpper(text[0])
+		}
+		return fmt.Sprintf("%s (os error %d)", string(text), int(errno))
+	}
+	return err.Error()
 }

@@ -41,7 +41,7 @@ func (o *ambientOpts) source() (player.AmbientSource, error) {
 	case o.preset != "":
 		p, ok := player.ParsePreset(o.preset)
 		if !ok {
-			return player.AmbientSource{}, usageErr("err.badChoice", "--ambient", o.preset, "rain, river, campfire")
+			return player.AmbientSource{}, badChoice("--ambient", o.preset, "rain, river, campfire")
 		}
 		return player.AmbientSource{Preset: p}, nil
 	case o.file != "":
@@ -100,10 +100,7 @@ func (a *app) runPlay(cmd *cobra.Command, o playOpts) error {
 	}
 	wanted, err := names.ParseSurahSpec(o.surah)
 	if err != nil {
-		return usageErr("err.badSurah", err)
-	}
-	if o.backend != "" && !validBackend(o.backend) {
-		return usageErr("err.badChoice", "--backend", o.backend, strings.Join(player.PreferredOrder, ", "))
+		return usageErr("err.badSurahList", err)
 	}
 	amb, err := o.ambient.source()
 	if err != nil {
@@ -187,15 +184,6 @@ func (a *app) runPlay(cmd *cobra.Command, o playOpts) error {
 	return a.interactive(cmd, ctrl, amb, o.ambient.volume, o.maxSeconds, o.noInput)
 }
 
-func validBackend(b string) bool {
-	for _, k := range player.PreferredOrder {
-		if k == b {
-			return true
-		}
-	}
-	return false
-}
-
 type playQuranifyOpts struct {
 	reciter    string
 	surah      string
@@ -257,7 +245,7 @@ func (a *app) runPlayQuranify(cmd *cobra.Command, o playQuranifyOpts) error {
 			return usageErr("playQuranify.needSurah")
 		}
 		if wanted, err = names.ParseSurahSpec(o.surah); err != nil {
-			return usageErr("err.badSurah", err)
+			return usageErr("err.badSurahList", err)
 		}
 	}
 	ctx := cmd.Context()

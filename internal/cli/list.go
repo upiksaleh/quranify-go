@@ -52,7 +52,7 @@ func (a *app) loadQuranify(ctx context.Context, refresh bool) (*quranify.Catalog
 
 func checkLang(lang string) error {
 	if lang != "eng" && lang != "ar" {
-		return usageErr("err.badChoice", "--lang", lang, "eng, ar")
+		return badChoice("--lang", lang, "eng, ar")
 	}
 	return nil
 }
@@ -96,7 +96,7 @@ func (a *app) listQariCmd() *cobra.Command {
 				return nil
 			}
 			if len(recs) == 0 {
-				return failErr("mp3quran.noMatch", query)
+				return failErr("mp3quran.noMatch")
 			}
 			full, moshafs := 0, 0
 			for _, r := range recs {

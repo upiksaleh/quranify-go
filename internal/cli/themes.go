@@ -45,7 +45,6 @@ func (a *app) themesCmd() *cobra.Command {
 			a.println()
 			a.println(i18n.T("themes.folder", dir))
 			a.println(i18n.T("themes.precedence", theme.DefaultID))
-			a.println(i18n.T("themes.profile", theme.CurrentProfile().Label()))
 			for _, w := range active.Warnings {
 				a.println("⚠ " + w)
 			}

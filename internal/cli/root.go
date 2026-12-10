@@ -53,6 +53,13 @@ func usageErr(key string, args ...any) error {
 	return withCode(ExitUsage, errors.New(i18n.T(key, args...)))
 }
 
+// badChoice reports a value outside a flag's choices the way the original's
+// argument parser does.
+func badChoice(flag, value, choices string) error {
+	name := strings.ToUpper(strings.ReplaceAll(strings.TrimPrefix(flag, "--"), "-", "_"))
+	return withCode(ExitUsage, fmt.Errorf("error: invalid value '%s' for '%s <%s>'\n  [possible values: %s]\n\nFor more information, try '--help'.", value, flag, name, choices))
+}
+
 func failErr(key string, args ...any) error {
 	return withCode(ExitError, errors.New(i18n.T(key, args...)))
 }
@@ -230,7 +237,7 @@ func (a *app) setup(cmd *cobra.Command) error {
 	if a.arabicScript != "" {
 		s, ok := rtl.ParseScript(a.arabicScript)
 		if !ok {
-			return usageErr("err.badChoice", "--arabic-script", a.arabicScript, "simple, simple-clean, uthmani")
+			return badChoice("--arabic-script", a.arabicScript, "simple, simple-clean, uthmani")
 		}
 		o.Script = &s
 	}
@@ -241,7 +248,7 @@ func (a *app) setup(cmd *cobra.Command) error {
 	if a.ayahMarker != "" {
 		m, ok := rtl.ParseMarker(a.ayahMarker)
 		if !ok {
-			return usageErr("err.badChoice", "--ayah-marker", a.ayahMarker, "paren, ornament")
+			return badChoice("--ayah-marker", a.ayahMarker, "paren, ornament")
 		}
 		o.Marker = &m
 	}
@@ -278,6 +285,9 @@ func localizeTemplate(t string) string {
 // original tool reports failures.
 func errLine(msg string) string {
 	msg = strings.TrimSpace(msg)
+	if strings.HasPrefix(msg, "error: ") {
+		return msg // argument errors keep the parser's own form
+	}
 	r, size := utf8.DecodeRuneInString(msg)
 	if size == 0 {
 		return msg
