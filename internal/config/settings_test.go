@@ -74,3 +74,13 @@ func TestResolveAndEnv(t *testing.T) {
 		t.Fatal("ExpandTilde")
 	}
 }
+
+func TestWorkersAcceptOnlyWholeNumbers(t *testing.T) {
+	for in, want := range map[any]int{float64(0): 1, float64(40): 16, "8": 8, float64(-2): 4, 2.5: 4, "x": 4, "-1": 4} {
+		s := Default()
+		s.Merge(map[string]any{"workers": in})
+		if s.Workers != want {
+			t.Errorf("workers %v = %d, want %d", in, s.Workers, want)
+		}
+	}
+}

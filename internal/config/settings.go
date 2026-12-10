@@ -94,6 +94,19 @@ func numberValue(v any) (float64, bool) {
 	return 0, false
 }
 
+// countValue reads a non-negative whole number (or a string holding one);
+// anything else is ignored.
+func countValue(v any) (float64, bool) {
+	switch x := v.(type) {
+	case float64:
+		return x, x >= 0 && x == math.Trunc(x)
+	case string:
+		n, err := strconv.ParseUint(strings.TrimSpace(x), 10, 32)
+		return float64(n), err == nil
+	}
+	return 0, false
+}
+
 func clampInt(v float64, lo, hi int) int {
 	return int(math.Max(float64(lo), math.Min(float64(hi), v)))
 }
@@ -112,7 +125,7 @@ func (s *Settings) Merge(m map[string]any) {
 		}
 	}
 	str("out_dir", &s.OutDir, false)
-	if n, ok := numberValue(m["workers"]); ok {
+	if n, ok := countValue(m["workers"]); ok {
 		s.Workers = clampInt(n, 1, 16)
 	}
 	if n, ok := numberValue(m["min_free_gb"]); ok {

@@ -10,11 +10,11 @@ func Env(name string) (string, bool) {
 	return os.LookupEnv("QURANIFY_" + name)
 }
 
-// Truthy interprets a flag value: 0/false/no/off/tidak/n are false, anything
+// Truthy interprets a flag value: 0/false/no/off/tidak are false, anything
 // else is true.
 func Truthy(raw string) bool {
 	switch strings.ToLower(strings.TrimSpace(raw)) {
-	case "0", "false", "no", "off", "tidak", "n":
+	case "0", "false", "no", "off", "tidak":
 		return false
 	}
 	return true
