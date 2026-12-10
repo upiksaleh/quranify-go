@@ -65,7 +65,7 @@ var letters = map[rune]forms{
 
 // lamAlef maps the alef that follows a lam to the isolated ligature; the
 // final form is the next code point.
-var lamAlef = map[rune]rune{0x0622: 0xFEF5, 0x0623: 0xFEF7, 0x0625: 0xFEF9, 0x0627: 0xFEFB, 0x0671: 0xFEFB}
+var lamAlef = map[rune]rune{0x0622: 0xFEF5, 0x0623: 0xFEF7, 0x0625: 0xFEF9, 0x0627: 0xFEFB}
 
 const (
 	tatweel = 0x0640
