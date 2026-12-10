@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- GitHub Actions run formatting, vet and tests on Linux, macOS and Windows for every push and pull request, and cross-build all targets.
+- Pushing a `v*` tag publishes a GitHub Release with archives for Linux, macOS and Windows on amd64 and arm64, and a SHA-256 checksums file.
+- `quranify --version` also shows the commit and build date of release builds.
 - The module is now `github.com/upiksaleh/quranify-go`, the command is `quranify`, and environment variables use the `QURANIFY_*` prefix.
 - Configuration and cache live in the `quranify-go` folders, separate from the `quranify-dl` folders of quranify-rs.
 

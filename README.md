@@ -1,5 +1,8 @@
 # quranify-go
 
+[![CI](https://github.com/upiksaleh/quranify-go/actions/workflows/ci.yaml/badge.svg)](https://github.com/upiksaleh/quranify-go/actions/workflows/ci.yaml)
+[![Release](https://img.shields.io/github/v/release/upiksaleh/quranify-go)](https://github.com/upiksaleh/quranify-go/releases/latest)
+
 A terminal Quran companion written in Go. Browse reciters, surahs and collections, stream or download recitations, read the Arabic text with translations, and do it all from a full-screen terminal interface or from scriptable commands.
 
 quranify-go is a Go port of [quranify-rs](https://github.com/upiksaleh/quranify-rs) with every feature of the original plus the improvements listed under [Differences from quranify-rs](#differences-from-quranify-rs).
@@ -13,9 +16,8 @@ quranify-go is a Go port of [quranify-rs](https://github.com/upiksaleh/quranify-
 
 ## Install
 
-Requirements:
+### Requirements
 
-- Go 1.27 or newer to build.
 - [mpv](https://mpv.io) for playback. It is required for Quranify streams, background sounds, speed control and accurate positions.
   - Debian/Ubuntu: `sudo apt install mpv`
   - Fedora: `sudo dnf install mpv`
@@ -24,13 +26,56 @@ Requirements:
   - Windows: `winget install mpv`
 - If mpv is missing, MP3Quran and local audio can play through `ffplay`, `mpg123` or `vlc`, with fewer controls.
 
+### From GitHub Releases
+
+Each release on the [Releases page](https://github.com/upiksaleh/quranify-go/releases) has a prebuilt archive for every platform, plus `checksums.txt` (SHA-256). Replace `<version>` with the release number without the leading `v`, for example `0.1.0`.
+
+| Platform | Archive |
+| --- | --- |
+| Linux x86-64 | `quranify_<version>_linux_amd64.tar.gz` |
+| Linux ARM64 | `quranify_<version>_linux_arm64.tar.gz` |
+| macOS Intel | `quranify_<version>_darwin_amd64.tar.gz` |
+| macOS Apple silicon | `quranify_<version>_darwin_arm64.tar.gz` |
+| Windows x86-64 | `quranify_<version>_windows_amd64.zip` |
+| Windows ARM64 | `quranify_<version>_windows_arm64.zip` |
+
+Linux and macOS:
+
+```sh
+VERSION=0.1.0
+OS=linux     # or darwin
+ARCH=amd64   # or arm64
+curl -fsSLO "https://github.com/upiksaleh/quranify-go/releases/download/v${VERSION}/quranify_${VERSION}_${OS}_${ARCH}.tar.gz"
+curl -fsSLO "https://github.com/upiksaleh/quranify-go/releases/download/v${VERSION}/checksums.txt"
+grep "_${OS}_${ARCH}.tar.gz" checksums.txt | sha256sum -c -   # on macOS: shasum -a 256 -c -
+tar -xzf "quranify_${VERSION}_${OS}_${ARCH}.tar.gz" quranify
+sudo install -m 0755 quranify /usr/local/bin/quranify
+quranify --version
+```
+
+Windows (PowerShell):
+
+```powershell
+$Version = "0.1.0"
+$Arch = "amd64"   # or arm64
+Invoke-WebRequest "https://github.com/upiksaleh/quranify-go/releases/download/v$Version/quranify_$($Version)_windows_$Arch.zip" -OutFile quranify.zip
+Expand-Archive quranify.zip -DestinationPath quranify
+.\quranify\quranify.exe --version
+```
+
+Move `quranify.exe` to a folder on your `PATH` to run it from anywhere. On macOS, a downloaded binary may be quarantined; clear it with `xattr -d com.apple.quarantine quranify` if Gatekeeper blocks it.
+
+### With Go
+
+Go 1.27 or newer is needed.
+
 ```sh
 go install github.com/upiksaleh/quranify-go/cmd/quranify@latest
 # or, from a checkout
 go build -o quranify ./cmd/quranify
 ```
 
-To stamp a version, build with `-ldflags "-X github.com/upiksaleh/quranify-go/internal/buildinfo.Version=v1.0.0"`.
+To stamp a version, build with `-ldflags "-X github.com/upiksaleh/quranify-go/internal/buildinfo.Version=v1.0.0"`. `Commit` and `Date` in the same package are set the same way.
 
 ## Quick start
 
@@ -207,6 +252,21 @@ gofmt -l .
 go vet ./...
 go test ./...
 ```
+
+### CI and releases
+
+The CI workflow runs on every push to `main` and on pull requests. It checks `gofmt`, runs `go vet` and `go test` on Linux (with `-race`), macOS and Windows, and cross-builds all six targets with `CGO_ENABLED=0`.
+
+To cut a release, add an entry to `CHANGELOG.md`, then tag and push:
+
+```sh
+git tag -a v0.1.0 -m "v0.1.0"
+git push origin v0.1.0
+```
+
+The release workflow runs the tests, then GoReleaser builds Linux, macOS and Windows binaries for amd64 and arm64, embeds the version, commit and date, packs each with `README.md`, `LICENSE` and `CHANGELOG.md`, writes `checksums.txt` and publishes the GitHub Release with generated notes. Tags with a suffix such as `v0.2.0-rc.1` are marked as pre-releases.
+
+To try it locally without publishing, install [GoReleaser](https://goreleaser.com/install/) and run `goreleaser release --snapshot --clean`; the archives appear in `dist/`.
 
 Code layout:
 
