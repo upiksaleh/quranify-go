@@ -6,6 +6,7 @@ package i18n
 
 import (
 	"fmt"
+	"regexp"
 	"strings"
 	"sync/atomic"
 )
@@ -97,9 +98,41 @@ func Tr(l Lang, key string, args ...any) string {
 		return key
 	}
 	if len(args) > 0 {
+		if l != ID && isOne(args[0]) {
+			msg = singular(msg)
+		}
 		return fmt.Sprintf(msg, args...)
 	}
 	return msg
+}
+
+// pluralNoun matches the first format verb when it is a count followed by an
+// English plural noun, as in "%d tracks".
+var pluralNoun = regexp.MustCompile(`^([^%]*%d )([a-z]+?)(ies|s)\b`)
+
+func isOne(v any) bool {
+	switch n := v.(type) {
+	case int:
+		return n == 1
+	case int64:
+		return n == 1
+	}
+	return false
+}
+
+// singular rewrites "%d tracks" to "%d track" so a count of one reads
+// naturally in English. Indonesian nouns do not inflect for number.
+func singular(msg string) string {
+	m := pluralNoun.FindStringSubmatchIndex(msg)
+	if m == nil {
+		return msg
+	}
+	stem := msg[m[4]:m[5]]
+	suffix := ""
+	if msg[m[6]:m[7]] == "ies" {
+		suffix = "y"
+	}
+	return msg[:m[4]] + stem + suffix + msg[m[1]:]
 }
 
 // Has reports whether key exists in the English catalog.

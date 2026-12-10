@@ -45,3 +45,21 @@ func TestParseAndFallback(t *testing.T) {
 		t.Fatal("Set/Next")
 	}
 }
+
+func TestSingular(t *testing.T) {
+	cases := map[string]string{
+		Tr(EN, "tui.nTracks", 1):        "1 track",
+		Tr(EN, "tui.nTracks", 2):        "2 tracks",
+		Tr(EN, "cache.total", 1, "4 B"): "1 entry, 4 B",
+		Tr(EN, "tui.mp3Header", 1):      "MP3Quran · 1 reciter",
+		Tr(EN, "tui.queuedN", 1):        "+ 1 track queued",
+	}
+	for got, want := range cases {
+		if got != want {
+			t.Errorf("got %q, want %q", got, want)
+		}
+	}
+	if got := Tr(ID, "tui.nTracks", 1); got != Tr(ID, "tui.nTracks", 1) || got == "" {
+		t.Fatal("Indonesian")
+	}
+}
