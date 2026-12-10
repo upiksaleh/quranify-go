@@ -1,0 +1,5 @@
+/saleh
+/dist/
+*.test
+*.out
+coverage.*
