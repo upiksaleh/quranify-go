@@ -1,0 +1,27 @@
+# Changelog
+
+## Unreleased
+
+First release of saleh, a Go port of quranify-rs.
+
+### Added
+
+- Full-screen interface:
+  - Home, Reciter, Surah, Collections (collections, groups, stories, MP3Quran, catalog browser), Library (library, queue, downloads) and Settings.
+  - Now Playing with a reader that follows the recitation approximately.
+  - Queue drawer, command palette, help, theme picker with live preview and background-sound picker.
+  - Mouse support and a responsive layout down to 40×12.
+- MPRIS media controls on Linux.
+- Commands: `list-qari`, `list-quranify`, `download`, `text`, `read`, `play`, `play-quranify`, `themes`, `cache`, `completion`.
+- English and Indonesian interface, chosen with `--ui-lang`, `SALEH_LANG` or the settings, and switchable at runtime with `L`.
+- The Quranify catalog is fetched on demand instead of being bundled.
+- A shared cache for catalogs, pages, text and background sounds, with ETag and Last-Modified revalidation, stale fallback and `--offline`.
+- Settings, library and custom themes from quranify-rs are imported on first run.
+
+### Changed compared with quranify-rs
+
+- Offline mode never uses the network for audio. Streams and downloads are refused, and downloaded files still play.
+- The basmala is shown separately from the first verse, and Uthmani pause marks are kept.
+- English counts use singular forms.
+- Settings files are written atomically, and unknown keys are preserved.
+- Keys that arrive together, from fast typing or macros, are handled one by one.
