@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -34,8 +35,13 @@ func TestPlanRunAndMeta(t *testing.T) {
 	if len(jobs) != 3 || filepath.Base(jobs[0].Folder) != "123_123_mishary-alafasy-murattal" || jobs[1].Display() != "123_123_mishary-alafasy-murattal/002.mp3" {
 		t.Fatalf("%+v", jobs)
 	}
+	var mu sync.Mutex
 	var events int
-	c := Run(context.Background(), jobs, Options{Workers: 2, Progress: func(Event) { events++ }})
+	c := Run(context.Background(), jobs, Options{Workers: 2, Progress: func(Event) {
+		mu.Lock()
+		events++
+		mu.Unlock()
+	}})
 	if c.OK != 2 || c.Failed != 1 || c.Bytes != 4096 || events == 0 {
 		t.Fatalf("%+v", c)
 	}
