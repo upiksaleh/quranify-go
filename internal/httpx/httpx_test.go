@@ -79,7 +79,7 @@ func TestHelpers(t *testing.T) {
 	if n, ok := TotalFromContentRange("bytes 0-0/1234"); !ok || n != 1234 {
 		t.Fatal("TotalFromContentRange")
 	}
-	if FormatBytes(1536) != "1.5 KiB" || FormatBytes(10) != "10 B" {
+	if FormatBytes(1536) != "1.50 KiB" || FormatBytes(10) != "10 B" {
 		t.Fatal(FormatBytes(1536))
 	}
 	if n, err := FreeBytes(t.TempDir()); err != nil || n <= 0 {

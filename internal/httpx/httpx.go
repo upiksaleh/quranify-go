@@ -209,7 +209,7 @@ func FormatBytes(n int64) string {
 	}{{"GiB", 1 << 30}, {"MiB", 1 << 20}, {"KiB", 1 << 10}}
 	for _, u := range units {
 		if n >= u.size {
-			return fmt.Sprintf("%.1f %s", float64(n)/float64(u.size), u.name)
+			return fmt.Sprintf("%.2f %s", float64(n)/float64(u.size), u.name)
 		}
 	}
 	return fmt.Sprintf("%d B", n)
