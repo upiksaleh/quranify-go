@@ -40,7 +40,7 @@ const (
 	DefaultThemeLight = "fajar"
 	DefaultWorkers    = 4
 	DefaultMinFreeGB  = 5.0
-	DefaultVolume     = 80
+	DefaultVolume     = 70
 	DefaultAmbientVol = 15
 )
 
