@@ -113,9 +113,9 @@ func (m *Model) drawReader(c *Canvas, r Rect) {
 	if m.sec == SecNowPlaying {
 		if a := m.activeAyah(); a >= 0 {
 			meta = append(meta, t("tui.approxAyah", a+1, len(m.verses[n])))
-		}
-		if m.text.follow {
-			meta = append(meta, t("tui.following"))
+			if m.text.follow {
+				meta = append(meta, t("tui.following"))
+			}
 		}
 	} else if m.sec == SecReading {
 		meta = append(meta, t("tui.textOnly"))

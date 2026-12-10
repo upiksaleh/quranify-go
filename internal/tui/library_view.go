@@ -58,7 +58,7 @@ func (m *Model) drawQueue(c *Canvas, r Rect, ls *listState, id int, focused bool
 	}
 	m.drawTable(c, r, rows, ls, tableOpts{
 		header: header, titles: []string{"#", "", t("tui.col.name"), t("tui.col.reciter"), t("tui.col.source")},
-		cols:    []Col{{5, false, 0, false}, {3, false, 3, true}, {14, true, 0, false}, {14, true, 1, false}, {10, false, 2, false}},
+		cols:    []Col{{5, false, 0, false}, {3, false, 3, true}, {14, true, 0, false}, {14, true, 1, false}, {15, false, 2, false}},
 		focused: focused, listID: id, empty: t("tui.queueEmpty"),
 		rowStyle: func(i int) (Sty, bool) {
 			if i == cur {
@@ -112,7 +112,7 @@ func (m *Model) drawDownloads(c *Canvas, r Rect) {
 	}
 	m.drawTable(c, r, rows, &m.dl.list, tableOpts{
 		header: header, titles: []string{t("tui.col.file"), t("tui.col.status"), t("tui.col.progress")},
-		cols:    []Col{{20, true, 0, false}, {12, true, 1, false}, {16, false, 2, true}},
+		cols:    []Col{{20, true, 0, false}, {12, false, 1, false}, {21, false, 2, true}},
 		focused: true, listID: listDownloads, empty: t("tui.dl.none", filepath.Join(m.settings.OutPath(), "audio")),
 		rowStyle: func(i int) (Sty, bool) {
 			if items[i].failed {
