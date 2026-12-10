@@ -55,6 +55,7 @@ var en = map[string]string{
 	"repeat.continuous":            "Continuous",
 	"repeat.off":                   "Off",
 	"repeat.one":                   "Repeat 1",
+	"rtl.genericTerminal":          "generic terminal",
 	"style.other":                  "other",
 	"surah.badNumber":              "invalid surah number: %q",
 	"surah.badRange":               "invalid surah range: %q",

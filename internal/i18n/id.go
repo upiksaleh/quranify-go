@@ -55,6 +55,7 @@ var id = map[string]string{
 	"repeat.continuous":            "Beruntun",
 	"repeat.off":                   "Mati",
 	"repeat.one":                   "Ulang 1",
+	"rtl.genericTerminal":          "terminal umum",
 	"style.other":                  "lainnya",
 	"surah.badNumber":              "nomor surah tidak valid: %q",
 	"surah.badRange":               "rentang surah tidak valid: %q",
