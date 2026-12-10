@@ -21,6 +21,21 @@ const (
 	Errored
 )
 
+// Label is the localised state name.
+func (s State) Label() string {
+	switch s {
+	case Playing:
+		return i18n.T("state.playing")
+	case Paused:
+		return i18n.T("state.paused")
+	case Stopped:
+		return i18n.T("state.stopped")
+	case Errored:
+		return i18n.T("state.error")
+	}
+	return i18n.T("state.idle")
+}
+
 // Status is a snapshot of the engine.
 type Status struct {
 	State     State
