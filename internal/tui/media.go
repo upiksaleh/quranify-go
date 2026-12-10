@@ -2,117 +2,168 @@ package tui
 
 import (
 	"fmt"
+	"runtime"
+	"strings"
+	"time"
 
 	"github.com/ohp1x/saleh-cli/internal/mpris"
 	"github.com/ohp1x/saleh-cli/internal/player"
+	"github.com/ohp1x/saleh-cli/internal/track"
 )
 
+// mediaMsg is a command from the desktop media controls.
 type mediaMsg mpris.Command
 
-// mediaControls bridges playback to the desktop media controls. A nil value
-// means the feature is off.
-type mediaControls = *mediaBridge
-
-type mediaBridge struct {
-	srv *mpris.Server
-	err error
+// mediaControls bridges playback to the desktop media controls (MPRIS).
+type mediaControls struct {
+	want bool
+	srv  *mpris.Server
+	err  error
+	on   bool
 }
 
-func startMedia(m *Model) *mediaBridge {
-	srv, err := mpris.Start("saleh", func(c mpris.Command) { m.send(mediaMsg(c)) })
-	return &mediaBridge{srv: srv, err: err}
+func mediaBackend() string {
+	switch runtime.GOOS {
+	case "darwin":
+		return "Now Playing"
+	case "windows":
+		return "SMTC"
+	}
+	return "MPRIS"
 }
 
-func (b *mediaBridge) label() string {
+func (c *mediaControls) label() string {
 	switch {
-	case b == nil:
-		return t("tui.off")
-	case b.err != nil:
-		return t("tui.media.unavailable")
+	case !c.on:
+		return tr("mati", "off")
+	case c.err != nil:
+		reason := strings.SplitN(c.err.Error(), "\n", 2)[0]
+		return tr("tidak tersedia ("+reason+")", "unavailable ("+reason+")")
 	}
-	return t("tui.media.active")
+	return tr("aktif · ", "active · ") + mediaBackend()
 }
 
-func (b *mediaBridge) state(m *Model) mpris.State {
-	st := mpris.State{Status: mpris.Stopped, Volume: float64(m.status.Volume) / 100}
-	tr, ok := m.current()
-	if ok {
-		st.TrackID = fmt.Sprintf("%d_%d_%d_%d", tr.ReciterID, tr.MoshafID, tr.Surah, m.ctl.Playlist.Index)
-		st.Title = tr.Title()
-		st.Artist = tr.ReciterName
-		st.Album = tr.MoshafName
-		st.CanNext = m.ctl.Playlist.Index+1 < m.queueLen()
-		st.CanPrev = m.ctl.Playlist.Index > 0
+// sync starts or stops the bridge to follow the setting and publishes the
+// current state.
+func (c *mediaControls) sync(m *Model) {
+	if c.want != c.on {
+		c.stop()
+		if c.want {
+			c.srv, c.err = mpris.Start("saleh", func(cmd mpris.Command) { m.send(mediaMsg(cmd)) })
+		}
+		c.on = c.want
 	}
-	switch m.status.State {
-	case player.Playing:
-		st.Status = mpris.Playing
-	case player.Paused:
-		st.Status = mpris.Paused
+	if c.on && c.srv != nil {
+		c.srv.Update(m.nowPlaying())
 	}
-	if m.status.HasDur {
-		st.Length = m.status.Duration
+}
+
+func (c *mediaControls) stop() {
+	if c.srv != nil {
+		c.srv.Close()
 	}
-	if m.status.HasPos {
-		st.Position = m.status.Position
+	c.srv, c.err, c.on = nil, nil, false
+}
+
+// nowPlaying is the metadata for the OS: title "number · Latin · Arabic",
+// artist the reciter, album the riwayah or moshaf (or the stream origin).
+func (m *Model) nowPlaying() mpris.State {
+	st := mpris.State{Status: mpris.Stopped}
+	tk, ok := m.currentTrack()
+	if !ok {
+		return st
+	}
+	latin, arabic := tk.SurahName, tk.SurahNameAr
+	if s := m.cat.Surah(tk.Surah); s != nil {
+		if latin == "" {
+			latin = s.Transliteration
+		}
+		if arabic == "" {
+			arabic = s.NameArabic
+		}
+	}
+	title := fmt.Sprint(tk.Surah)
+	for _, part := range []string{latin, arabic} {
+		if p := strings.TrimSpace(part); p != "" {
+			title += " · " + p
+		}
+	}
+	album := tk.Riwayah
+	if album == "" {
+		album = tk.MoshafName
+	}
+	if album == "" {
+		album = "Quranify"
+		if tk.Origin == track.Stream {
+			album = "MP3Quran"
+		}
+	}
+	st.TrackID = fmt.Sprintf("%d_%d_%d_%d", tk.ReciterID, tk.MoshafID, tk.Surah, m.ctl.Playlist.Index)
+	st.Title, st.Artist, st.Album = title, tk.ReciterName, album
+	st.CanNext = m.ctl.Playlist.Index+1 < m.queueLen()
+	st.CanPrev = m.ctl.Playlist.Index > 0
+	if s := m.status; s != nil {
+		switch s.State {
+		case player.Playing:
+			st.Status = mpris.Playing
+		case player.Paused:
+			st.Status = mpris.Paused
+		}
+		if s.HasDur {
+			st.Length = s.Duration
+		}
+		if s.HasPos {
+			st.Position = s.Position
+		}
+		st.Volume = float64(s.Volume) / 100
+		if s.Muted {
+			st.Volume = 0
+		}
 	}
 	return st
 }
 
-func (b *mediaBridge) update(m *Model) {
-	if b == nil || b.srv == nil {
-		return
+// mediaCmd runs a command from the media controls.
+func (m *Model) mediaCmd(c mediaMsg) {
+	var state player.State = -1
+	if m.ctl != nil {
+		state = m.ctl.Engine.Status().State
 	}
-	b.srv.Update(b.state(m))
-}
-
-func (b *mediaBridge) position(m *Model) {
-	if b == nil || b.srv == nil || !m.status.HasPos {
-		return
-	}
-	b.srv.SetPosition(m.status.Position)
-}
-
-func (b *mediaBridge) close() {
-	if b != nil && b.srv != nil {
-		b.srv.Close()
-	}
-}
-
-func (m *Model) onMedia(c mediaMsg) {
 	switch c.Name {
 	case "playpause":
-		m.togglePause()
+		m.playerCmd(CtrlPlay)
 	case "play":
-		if m.status.State != player.Playing {
-			m.togglePause()
+		switch state {
+		case player.Paused:
+			m.ctl.Engine.SetPause(false)
+		case player.Playing:
+		default:
+			m.playerCmd(CtrlPlay)
 		}
 	case "pause":
-		if m.status.State == player.Playing {
-			m.togglePause()
+		if state == player.Playing {
+			m.ctl.Engine.SetPause(true)
 		}
-	case "stop":
-		m.stop()
 	case "next":
-		m.next()
+		m.playerCmd(CtrlNext)
 	case "previous":
-		m.prevTrack()
+		m.playerCmd(CtrlPrev)
+	case "stop":
+		m.playerCmd(CtrlStop)
 	case "seek":
-		m.seek(c.Arg)
-		if m.media != nil && m.media.srv != nil {
-			m.media.srv.Seeked(m.status.Position)
+		if m.ctl != nil {
+			m.ctl.Engine.Seek(c.Arg)
 		}
 	case "position":
 		if m.ctl != nil {
-			m.ctl.Engine.SeekTo(c.Arg)
-			m.status = m.ctl.Engine.Status()
+			m.ctl.Engine.SeekTo(max(c.Arg, 0))
 		}
 	case "volume":
-		ctl := m.controller()
-		ctl.Engine.SetVolume(int(c.Arg*100 + 0.5))
-		m.settings.Volume = ctl.Engine.Volume()
-		m.status = ctl.Engine.Status()
+		if m.ctl != nil {
+			m.ctl.Engine.SetVolume(int(c.Arg*100 + 0.5))
+		}
 	case "quit":
-		m.quitting = true
+		m.quit = true
 	}
+	m.lastStatus = time.Now().Add(-time.Second)
 }

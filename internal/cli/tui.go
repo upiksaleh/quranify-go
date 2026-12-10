@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"context"
 	"os"
 	"strings"
 
@@ -40,6 +41,10 @@ func (a *app) runTUI(o *tuiOpts) error {
 	if !term.IsTerminal(int(os.Stdin.Fd())) || !term.IsTerminal(int(os.Stdout.Fd())) {
 		return failErr("tui.needsTerminal")
 	}
+	qcat, err := a.loadQuranify(context.Background(), false)
+	if err != nil {
+		return err
+	}
 	cat := theme.LoadCatalog(config.ThemesDir())
 	var detected *theme.Kind
 	if a.settings.ThemeAuto || strings.EqualFold(strings.TrimSpace(a.settings.Theme), "auto") {
@@ -47,13 +52,11 @@ func (a *app) runTUI(o *tuiOpts) error {
 	}
 	res := theme.Resolve(a.theme, themeEnv(), a.settings, detected, cat)
 	theme.SetCurrent(res.Theme)
-	for _, w := range res.Warnings {
-		a.warnf("%s", w)
-	}
 	return tui.Run(tui.Options{
 		Settings:      a.settings,
 		Overrides:     a.overrides,
 		RTL:           a.rtl,
+		Catalog:       qcat,
 		Themes:        cat,
 		ThemeSource:   res.Source,
 		Backend:       o.backend,
