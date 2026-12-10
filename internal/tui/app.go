@@ -447,7 +447,7 @@ func New(o Options) *Model {
 	m.syncDetails()
 	if len(o.Notices) > 0 {
 		if more := len(o.Notices) - 1; more > 0 {
-			m.flash(fmt.Sprintf("%s (+%d %s · saleh themes)", o.Notices[0], more, tr("peringatan", "warnings")))
+			m.flash(fmt.Sprintf("%s (+%d %s · quranify themes)", o.Notices[0], more, tr("peringatan", "warnings")))
 		} else {
 			m.flash(o.Notices[0])
 		}

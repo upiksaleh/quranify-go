@@ -17,7 +17,7 @@ func init() { Backoff = func(int) time.Duration { return time.Millisecond } }
 func TestGetBytesRetriesAndStopsOn404(t *testing.T) {
 	var calls atomic.Int32
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if !strings.HasPrefix(r.UserAgent(), "saleh/") {
+		if !strings.HasPrefix(r.UserAgent(), "quranify/") {
 			t.Errorf("user agent %q", r.UserAgent())
 		}
 		if r.URL.Path == "/missing" {

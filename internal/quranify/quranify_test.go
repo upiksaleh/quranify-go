@@ -99,17 +99,17 @@ func TestMapping(t *testing.T) {
 }
 
 func TestLoadRemoteCatalog(t *testing.T) {
-	t.Setenv("SALEH_CACHE_DIR", t.TempDir())
+	t.Setenv("QURANIFY_CACHE_DIR", t.TempDir())
 	raw, _ := json.Marshal(testCatalog())
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.Write(raw) }))
-	t.Setenv("SALEH_CATALOG_URL", srv.URL)
+	t.Setenv("QURANIFY_CATALOG_URL", srv.URL)
 	c, info, err := Load(context.Background(), true)
 	if err != nil || len(c.Reciters) != 3 || info.FromCache {
 		t.Fatalf("%v %+v", err, info)
 	}
 	srv.Close()
-	os.Setenv("SALEH_OFFLINE", "1")
-	defer os.Unsetenv("SALEH_OFFLINE")
+	os.Setenv("QURANIFY_OFFLINE", "1")
+	defer os.Unsetenv("QURANIFY_OFFLINE")
 	c, info, err = Load(context.Background(), true)
 	if err != nil || !info.FromCache || len(c.Reciters) != 3 {
 		t.Fatalf("offline reload: %v %+v", err, info)

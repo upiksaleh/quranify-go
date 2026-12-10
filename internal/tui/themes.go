@@ -34,7 +34,7 @@ func (m *Model) persistTheme(id string) {
 	case theme.FromFlag:
 		msg += tr(" · (--theme tetap menimpa saat start)", " · (--theme still overrides at start)")
 	case theme.FromEnv:
-		msg += tr(" · (SALEH_THEME tetap menimpa saat start)", " · (SALEH_THEME still overrides at start)")
+		msg += tr(" · (QURANIFY_THEME tetap menimpa saat start)", " · (QURANIFY_THEME still overrides at start)")
 	}
 	if autoOff {
 		msg += tr(" · ikuti terang/gelap terminal dimatikan", " · follow terminal light/dark turned off")

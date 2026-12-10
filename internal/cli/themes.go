@@ -21,7 +21,7 @@ func (a *app) themesCmd() *cobra.Command {
 		Use:     "themes [name|path]",
 		Short:   i18n.T("cmd.themes.short"),
 		Long:    i18n.T("cmd.themes.long", config.ThemesDir()),
-		Example: "  saleh themes\n  saleh themes fajar\n  saleh themes ~/my-theme.toml --preview",
+		Example: "  quranify themes\n  quranify themes fajar\n  quranify themes ~/my-theme.toml --preview",
 		Args:    cobra.MaximumNArgs(1),
 		RunE: func(_ *cobra.Command, args []string) error {
 			dir := config.ThemesDir()

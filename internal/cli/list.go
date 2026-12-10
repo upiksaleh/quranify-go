@@ -63,7 +63,7 @@ func (a *app) listQariCmd() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:     "list-qari [query]",
 		Short:   i18n.T("cmd.listQari.short"),
-		Example: "  saleh list-qari alafasy\n  saleh list-qari --complete --json",
+		Example: "  quranify list-qari alafasy\n  quranify list-qari --complete --json",
 		Args:    cobra.MaximumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if err := checkLang(lang); err != nil {
@@ -142,7 +142,7 @@ func (a *app) listQuranifyCmd() *cobra.Command {
 		Use:       "list-quranify [type]",
 		Short:     i18n.T("cmd.listQuranify.short"),
 		Long:      i18n.T("cmd.listQuranify.long", strings.Join(quranify.Types, ", ")),
-		Example:   "  saleh list-quranify reciters --map\n  saleh list-quranify collections\n  saleh list-quranify surahs --json",
+		Example:   "  quranify list-quranify reciters --map\n  quranify list-quranify collections\n  quranify list-quranify surahs --json",
 		Args:      cobra.MaximumNArgs(1),
 		ValidArgs: append([]string{"all"}, quranify.Types...),
 		RunE: func(cmd *cobra.Command, args []string) error {

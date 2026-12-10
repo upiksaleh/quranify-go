@@ -76,7 +76,7 @@ func (a *app) readCmd() *cobra.Command {
 		Use:     "read <surah>",
 		Short:   i18n.T("cmd.read.short"),
 		Long:    i18n.T("cmd.read.long"),
-		Example: "  saleh read 1\n  saleh read 2 --ayah 255\n  saleh read 36 --ayah 1-12 --translation en.sahih\n  saleh read 112 --arabic-script uthmani --ayah-marker ornament",
+		Example: "  quranify read 1\n  quranify read 2 --ayah 255\n  quranify read 36 --ayah 1-12 --translation en.sahih\n  quranify read 112 --arabic-script uthmani --ayah-marker ornament",
 		Args:    cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			n, err := strconv.Atoi(strings.TrimSpace(args[0]))

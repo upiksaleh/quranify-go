@@ -241,7 +241,7 @@ func WriteFileAtomic(path string, data []byte, perm os.FileMode) error {
 }
 
 // importLegacy copies quranify's settings (except the interface language,
-// whose default differs) and library into the saleh config directory.
+// whose default differs) and library into the quranify-go config directory.
 func importLegacy() {
 	legacy := LegacyConfigDir()
 	if m, err := readObject(filepath.Join(legacy, "settings.json")); err == nil {

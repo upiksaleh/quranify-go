@@ -1,7 +1,7 @@
 // Package quranify reads the public Quranify catalog (reciters, surahs,
 // collections, groups and audio stories) and resolves stream-only playlists.
 //
-// The catalog snapshot is not compiled into saleh. It is downloaded on first
+// The catalog snapshot is not compiled into quranify. It is downloaded on first
 // use, cached on disk, revalidated daily with ETag and used offline when the
 // network is unavailable.
 package quranify
@@ -23,7 +23,7 @@ import (
 )
 
 // DefaultCatalogURL is the published catalog snapshot. Override it with
-// SALEH_CATALOG_URL.
+// QURANIFY_CATALOG_URL.
 const DefaultCatalogURL = "https://raw.githubusercontent.com/upiksaleh/quranify-rs/main/data/quranify_catalog.json"
 
 // CatalogTTL is how long the catalog is used before it is revalidated.
@@ -410,7 +410,7 @@ func SetForTesting(c *Catalog) {
 	mu.Unlock()
 }
 
-// Types accepted by "saleh list-quranify".
+// Types accepted by "quranify list-quranify".
 var Types = []string{"languages", "reciters", "surahs", "collections", "reciter-collections", "stories", "help", "blog"}
 
 // CanonicalType normalises a type name; ok is false for unknown names.

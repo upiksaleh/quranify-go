@@ -63,7 +63,7 @@ func (a *app) textCmd() *cobra.Command {
 		Use:     "text",
 		Short:   i18n.T("cmd.text.short"),
 		Long:    i18n.T("cmd.text.long"),
-		Example: "  saleh text --out ./quran-data\n  saleh text --translation en.sahih --translation id.muntakhab",
+		Example: "  quranify text --out ./quran-data\n  quranify text --translation en.sahih --translation id.muntakhab",
 		Args:    cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			dir, err := a.outDir(out)
@@ -100,9 +100,9 @@ func (a *app) downloadCmd() *cobra.Command {
 		Use:   "download",
 		Short: i18n.T("cmd.download.short"),
 		Long:  i18n.T("cmd.download.long"),
-		Example: "  saleh download --reciter alafasy --reciter sudais --out ./quran-data\n" +
-			"  saleh download --reciter alafasy --surah 1,36,67-114\n" +
-			"  saleh download --collection focus-work\n  saleh download --text",
+		Example: "  quranify download --reciter alafasy --reciter sudais --out ./quran-data\n" +
+			"  quranify download --reciter alafasy --surah 1,36,67-114\n" +
+			"  quranify download --collection focus-work\n  quranify download --text",
 		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error { return a.runDownload(cmd, o) },
 	}

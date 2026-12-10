@@ -13,8 +13,8 @@ import (
 )
 
 func TestFetchCachesRevalidatesAndServesStale(t *testing.T) {
-	t.Setenv("SALEH_CACHE_DIR", t.TempDir())
-	t.Setenv("SALEH_OFFLINE", "0")
+	t.Setenv("QURANIFY_CACHE_DIR", t.TempDir())
+	t.Setenv("QURANIFY_OFFLINE", "0")
 	httpx.Backoff = func(int) time.Duration { return 0 }
 	var hits, notModified atomic.Int32
 	down := atomic.Bool{}
@@ -49,7 +49,7 @@ func TestFetchCachesRevalidatesAndServesStale(t *testing.T) {
 	if err != nil || string(b) != "hello" || !info.Stale {
 		t.Fatalf("stale fallback: %q %+v %v", b, info, err)
 	}
-	t.Setenv("SALEH_OFFLINE", "1")
+	t.Setenv("QURANIFY_OFFLINE", "1")
 	if _, _, err := Fetch(ctx, "missing", srv.URL, Options{}); !errors.Is(err, ErrOffline) {
 		t.Fatalf("offline: %v", err)
 	}
@@ -59,7 +59,7 @@ func TestFetchCachesRevalidatesAndServesStale(t *testing.T) {
 }
 
 func TestValidateRejectsBadData(t *testing.T) {
-	t.Setenv("SALEH_CACHE_DIR", t.TempDir())
+	t.Setenv("QURANIFY_CACHE_DIR", t.TempDir())
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.Write([]byte("<html>")) }))
 	defer srv.Close()
 	_, _, err := Fetch(context.Background(), "x", srv.URL, Options{Validate: func(b []byte) error { return errors.New("not json") }})
@@ -69,7 +69,7 @@ func TestValidateRejectsBadData(t *testing.T) {
 }
 
 func TestJSONHelpers(t *testing.T) {
-	t.Setenv("SALEH_CACHE_DIR", t.TempDir())
+	t.Setenv("QURANIFY_CACHE_DIR", t.TempDir())
 	WriteJSON("q/x.json", map[string]int{"a": 1})
 	var m map[string]int
 	fresh, ok := ReadJSON("q/x.json", time.Hour, &m)

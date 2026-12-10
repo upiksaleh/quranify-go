@@ -20,5 +20,5 @@ func String() string {
 
 // UserAgent is sent with every HTTP request.
 func UserAgent() string {
-	return "saleh/" + String() + " (Quran CLI; +https://github.com/upiksaleh/quranify-go)"
+	return "quranify/" + String() + " (Quran CLI; +https://github.com/upiksaleh/quranify-go)"
 }

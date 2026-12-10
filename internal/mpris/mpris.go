@@ -1,5 +1,5 @@
 // Package mpris exposes playback to the desktop's media controls (MPRIS on
-// Linux) so media keys, lock screens and headset buttons can control saleh.
+// Linux) so media keys, lock screens and headset buttons can control quranify.
 package mpris
 
 // Command is a request from the desktop.

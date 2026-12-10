@@ -38,16 +38,13 @@ func (p Profile) Label() string {
 	return "truecolor"
 }
 
-// Detect picks a profile from the environment: NO_COLOR, SALEH_COLORS,
+// Detect picks a profile from the environment: NO_COLOR, QURANIFY_COLORS,
 // COLORTERM, TERM_PROGRAM, WT_SESSION and TERM.
 func Detect(env func(string) string) Profile {
 	if env("NO_COLOR") != "" {
 		return Mono
 	}
-	v := env("SALEH_COLORS")
-	if v == "" {
-		v = env("QURANIFY_COLORS")
-	}
+	v := env("QURANIFY_COLORS")
 	switch strings.ToLower(strings.TrimSpace(v)) {
 	case "truecolor", "24bit", "true":
 		return TrueColor
@@ -126,13 +123,10 @@ func ASCII() bool {
 	return ascii
 }
 
-// InitFromEnv detects the profile and icon set (SALEH_ICONS=ascii).
+// InitFromEnv detects the profile and icon set (QURANIFY_ICONS=ascii).
 func InitFromEnv(env func(string) string) {
 	SetProfile(Detect(env))
-	icons := env("SALEH_ICONS")
-	if icons == "" {
-		icons = env("QURANIFY_ICONS")
-	}
+	icons := env("QURANIFY_ICONS")
 	SetASCII(strings.EqualFold(strings.TrimSpace(icons), "ascii"))
 }
 

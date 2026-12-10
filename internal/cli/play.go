@@ -73,7 +73,7 @@ func (a *app) playCmd() *cobra.Command {
 		Use:     "play",
 		Short:   i18n.T("cmd.play.short"),
 		Long:    i18n.T("cmd.play.long"),
-		Example: "  saleh play --reciter alafasy --surah 1\n  saleh play --reciter sudais --surah 1,2-5 --local ./quran-data --repeat\n  saleh play --reciter husary --surah 67 --ambient rain",
+		Example: "  quranify play --reciter alafasy --surah 1\n  quranify play --reciter sudais --surah 1,2-5 --local ./quran-data --repeat\n  quranify play --reciter husary --surah 67 --ambient rain",
 		Args:    cobra.NoArgs,
 		RunE:    func(cmd *cobra.Command, _ []string) error { return a.runPlay(cmd, o) },
 	}
@@ -216,7 +216,7 @@ func (a *app) playQuranifyCmd() *cobra.Command {
 		Use:     "play-quranify",
 		Short:   i18n.T("cmd.playQuranify.short"),
 		Long:    i18n.T("cmd.playQuranify.long"),
-		Example: "  saleh play-quranify --reciter yasser --surah 108\n  saleh play-quranify --collection sleep-mode\n  saleh play-quranify --story yunus",
+		Example: "  quranify play-quranify --reciter yasser --surah 108\n  quranify play-quranify --collection sleep-mode\n  quranify play-quranify --story yunus",
 		Args:    cobra.NoArgs,
 		RunE:    func(cmd *cobra.Command, _ []string) error { return a.runPlayQuranify(cmd, o) },
 	}

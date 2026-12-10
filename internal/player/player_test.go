@@ -174,7 +174,7 @@ func TestEngineWithMPV(t *testing.T) {
 }
 
 func TestOfflineRefusesStreams(t *testing.T) {
-	t.Setenv("SALEH_OFFLINE", "1")
+	t.Setenv("QURANIFY_OFFLINE", "1")
 	e := NewEngine("", "null", 50)
 	defer e.Close()
 	if err := e.Play("https://server.example/001.mp3", 0, false); !errors.Is(err, ErrOfflineStream) {

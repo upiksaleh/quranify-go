@@ -115,7 +115,7 @@ func Execute(args []string) int {
 }
 
 // initialLang picks the interface language before the command tree is
-// built, so help text is translated too: --ui-lang, SALEH_LANG, then settings.
+// built, so help text is translated too: --ui-lang, QURANIFY_LANG, then settings.
 func initialLang(args []string, s config.Settings) i18n.Lang {
 	for i, arg := range args {
 		if arg == "--" {
@@ -145,7 +145,7 @@ func initialLang(args []string, s config.Settings) i18n.Lang {
 
 func (a *app) newRootCmd() *cobra.Command {
 	root := &cobra.Command{
-		Use:           "saleh",
+		Use:           "quranify",
 		Short:         i18n.T("cmd.root.short"),
 		Long:          i18n.T("cmd.root.long"),
 		Example:       i18n.T("cmd.root.examples"),
@@ -220,7 +220,7 @@ func (a *app) setup(cmd *cobra.Command) error {
 		i18n.Set(l)
 	}
 	if a.offline {
-		_ = os.Setenv("SALEH_OFFLINE", "1")
+		_ = os.Setenv("QURANIFY_OFFLINE", "1")
 	}
 	var o rtl.Overrides
 	if a.noRTLShaping {

@@ -71,7 +71,7 @@ type Mode string
 
 // Modes.
 const (
-	Shape Mode = "shape" // saleh shapes and reorders
+	Shape Mode = "shape" // quranify shapes and reorders
 	Auto  Mode = "auto"  // depends on the terminal
 	Off   Mode = "off"   // the terminal does it
 )
@@ -105,11 +105,11 @@ func (m Mode) Next() Mode {
 // TerminalBidi guesses whether the terminal reorders bidirectional text
 // itself and names the reason.
 func TerminalBidi(env func(string) string) (bool, string) {
-	if v := strings.TrimSpace(env("SALEH_TERM_BIDI") + env("QURANIFY_TERM_BIDI")); v != "" {
+	if v := strings.TrimSpace(env("QURANIFY_TERM_BIDI")); v != "" {
 		if config.Truthy(v) {
-			return true, "SALEH_TERM_BIDI=1"
+			return true, "QURANIFY_TERM_BIDI=1"
 		}
-		return false, "SALEH_TERM_BIDI=0"
+		return false, "QURANIFY_TERM_BIDI=0"
 	}
 	if env("MLTERM") != "" {
 		return true, "mlterm"
@@ -151,15 +151,10 @@ type Overrides struct {
 	Marker  *Marker
 }
 
-// Resolve combines flags, environment (SALEH_RTL, SALEH_ARABIC_SCRIPT,
-// SALEH_HARAKAT, SALEH_AYAH_MARKER) and settings, in that order.
+// Resolve combines flags, environment (QURANIFY_RTL, QURANIFY_ARABIC_SCRIPT,
+// QURANIFY_HARAKAT, QURANIFY_AYAH_MARKER) and settings, in that order.
 func Resolve(o Overrides, env func(string) string, s config.Settings) Options {
-	get := func(name string) string {
-		if v := env("SALEH_" + name); v != "" {
-			return v
-		}
-		return env("QURANIFY_" + name)
-	}
+	get := func(name string) string { return env("QURANIFY_" + name) }
 	var opt Options
 	switch {
 	case o.Shaping != nil && *o.Shaping:

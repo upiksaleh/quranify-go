@@ -18,7 +18,7 @@ import (
 const DefaultAmbientVolume = 15
 
 // DefaultAmbientBaseURL hosts the preset loops. Override it with
-// SALEH_AMBIENT_URL.
+// QURANIFY_AMBIENT_URL.
 const DefaultAmbientBaseURL = "https://raw.githubusercontent.com/upiksaleh/quranify-rs/main/data/ambient/"
 
 // Preset is a built-in background sound.
@@ -95,7 +95,7 @@ func ambientBaseURL() string {
 }
 
 // PresetFile downloads a preset once and returns its cached path. The
-// recordings are not compiled into saleh.
+// recordings are not compiled into quranify.
 func PresetFile(ctx context.Context, p Preset) (string, error) {
 	name := "ambient/" + string(p) + ".opus"
 	_, info, err := cache.Fetch(ctx, name, ambientBaseURL()+string(p)+".opus", cache.Options{

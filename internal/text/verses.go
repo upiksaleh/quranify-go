@@ -21,7 +21,7 @@ type Verse struct {
 }
 
 // Store loads corpora once per process, preferring files from a local text
-// bundle (written by "saleh text") over the download cache.
+// bundle (written by "quranify text") over the download cache.
 type Store struct {
 	mu      sync.Mutex
 	corpora map[string]Corpus

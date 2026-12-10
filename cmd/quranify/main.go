@@ -1,4 +1,4 @@
-// Command saleh is a terminal Quran companion: browse reciters, surahs and
+// Command quranify is a terminal Quran companion: browse reciters, surahs and
 // collections, stream or download recitations and read the text.
 package main
 

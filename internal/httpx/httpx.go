@@ -45,7 +45,7 @@ type StatusError struct {
 
 func (e *StatusError) Error() string { return fmt.Sprintf("HTTP %d for %s", e.Code, e.URL) }
 
-// NewRequest builds a request with the saleh User-Agent. Quranify API URLs
+// NewRequest builds a request with the quranify User-Agent. Quranify API URLs
 // are refused.
 func NewRequest(ctx context.Context, method, rawURL string, body io.Reader) (*http.Request, error) {
 	if policy.IsQuranifyAPI(rawURL) {

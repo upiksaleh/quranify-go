@@ -141,7 +141,7 @@ func trackPath(id string) dbus.ObjectPath {
 	if len(clean) == 0 {
 		return "/org/mpris/MediaPlayer2/TrackList/NoTrack"
 	}
-	return dbus.ObjectPath("/org/saleh/track/" + string(clean))
+	return dbus.ObjectPath("/org/quranify/track/" + string(clean))
 }
 
 // Update publishes a new state; unchanged properties are not re-sent.

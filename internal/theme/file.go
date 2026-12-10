@@ -637,7 +637,7 @@ func lookup(spec string, cat *Catalog, warn *[]string) (*Theme, bool) {
 	return cat.Find(spec)
 }
 
-// Resolve picks the theme: flag, then SALEH_THEME, then settings (following
+// Resolve picks the theme: flag, then QURANIFY_THEME, then settings (following
 // the terminal's light/dark when theme_auto is on or theme is "auto"), then
 // the default.
 func Resolve(flag, env string, s config.Settings, detected *Kind, cat *Catalog) Resolved {

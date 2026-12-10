@@ -42,7 +42,7 @@ func TestMalformedFileFallsBackToDefaults(t *testing.T) {
 func TestImportLegacy(t *testing.T) {
 	base := t.TempDir()
 	t.Setenv("XDG_CONFIG_HOME", base)
-	t.Setenv("SALEH_CONFIG_DIR", "")
+	t.Setenv("QURANIFY_CONFIG_DIR", "")
 	legacy := filepath.Join(base, LegacyAppName)
 	os.MkdirAll(filepath.Join(legacy, "themes"), 0o755)
 	os.WriteFile(filepath.Join(legacy, "settings.json"), []byte(`{"workers":7,"ui_lang":"id","theme":"arang"}`), 0o644)
@@ -60,13 +60,13 @@ func TestImportLegacy(t *testing.T) {
 }
 
 func TestResolveAndEnv(t *testing.T) {
-	t.Setenv("SALEH_MOUSE", "")
+	t.Setenv("QURANIFY_MOUSE", "")
+	os.Unsetenv("QURANIFY_MOUSE")
 	t.Setenv("QURANIFY_MOUSE", "0")
-	os.Unsetenv("SALEH_MOUSE")
 	if Resolve(false, "MOUSE", true) {
 		t.Fatal("legacy env must disable")
 	}
-	t.Setenv("SALEH_MOUSE", "1")
+	t.Setenv("QURANIFY_MOUSE", "1")
 	if !Resolve(false, "MOUSE", false) || Resolve(true, "MOUSE", true) {
 		t.Fatal("precedence")
 	}

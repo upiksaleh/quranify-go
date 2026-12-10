@@ -49,7 +49,7 @@ func (c *mediaControls) sync(m *Model) {
 	if c.want != c.on {
 		c.stop()
 		if c.want {
-			c.srv, c.err = mpris.Start("saleh", func(cmd mpris.Command) { m.send(mediaMsg(cmd)) })
+			c.srv, c.err = mpris.Start("quranify", func(cmd mpris.Command) { m.send(mediaMsg(cmd)) })
 		}
 		c.on = c.want
 	}

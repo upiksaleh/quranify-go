@@ -9,9 +9,9 @@ import (
 )
 
 // AppName is the directory name used below the user config and cache dirs.
-const AppName = "saleh"
+const AppName = "quranify-go"
 
-// LegacyAppName is the directory used by quranify; its settings and library
+// LegacyAppName is the directory used by quranify-rs; its settings and library
 // are imported on first run.
 const LegacyAppName = "quranify-dl"
 
@@ -50,19 +50,19 @@ func cacheBase() string {
 	return filepath.Join(Home(), ".cache")
 }
 
-// ConfigDir is $XDG_CONFIG_HOME/saleh (or the platform equivalent). It can be
-// overridden with SALEH_CONFIG_DIR.
+// ConfigDir is $XDG_CONFIG_HOME/quranify-go (or the platform equivalent). It can be
+// overridden with QURANIFY_CONFIG_DIR.
 func ConfigDir() string {
-	if d := envDir("SALEH_CONFIG_DIR"); d != "" {
+	if d := envDir("QURANIFY_CONFIG_DIR"); d != "" {
 		return d
 	}
 	return filepath.Join(configBase(), AppName)
 }
 
-// CacheDir is $XDG_CACHE_HOME/saleh (or the platform equivalent). It can be
-// overridden with SALEH_CACHE_DIR.
+// CacheDir is $XDG_CACHE_HOME/quranify-go (or the platform equivalent). It can be
+// overridden with QURANIFY_CACHE_DIR.
 func CacheDir() string {
-	if d := envDir("SALEH_CACHE_DIR"); d != "" {
+	if d := envDir("QURANIFY_CACHE_DIR"); d != "" {
 		return d
 	}
 	return filepath.Join(cacheBase(), AppName)

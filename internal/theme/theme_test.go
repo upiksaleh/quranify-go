@@ -25,7 +25,7 @@ func TestDetect(t *testing.T) {
 		{map[string]string{"COLORTERM": "24bit"}, TrueColor},
 		{map[string]string{"TERM": "xterm-256color"}, ANSI256},
 		{map[string]string{"TERM": "xterm"}, ANSI16},
-		{map[string]string{"TERM": "xterm-256color", "SALEH_COLORS": "16"}, ANSI16},
+		{map[string]string{"TERM": "xterm-256color", "QURANIFY_COLORS": "16"}, ANSI16},
 		{map[string]string{"TERM": "xterm-256color", "QURANIFY_COLORS": "mono"}, Mono},
 		{map[string]string{}, ANSI16},
 	}

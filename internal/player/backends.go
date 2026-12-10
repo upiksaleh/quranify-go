@@ -60,7 +60,7 @@ func Detect(preferred string) (Backend, bool) {
 	return all[0], true
 }
 
-// OSName is "Darwin", "Windows" or "Linux" (SALEH_FAKE_OS overrides it).
+// OSName is "Darwin", "Windows" or "Linux" (QURANIFY_FAKE_OS overrides it).
 func OSName() string {
 	if v, ok := config.Env("FAKE_OS"); ok {
 		switch v {

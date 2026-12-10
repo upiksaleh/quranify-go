@@ -279,7 +279,7 @@ func (m *Model) drawTop(buf *Buffer, r Rect, hits *Hits) {
 	x := r.X
 	brand := " " + icon(theme.IconMoon) + " "
 	if r.W >= 64 {
-		brand = " " + icon(theme.IconMoon) + " saleh "
+		brand = " " + icon(theme.IconMoon) + " quranify "
 	}
 	bw := put(buf, x, r.Y, brand, bold(theme.Gold), r.W)
 	hits.push(Rect{x, r.Y, bw, 1}, Hit{Type: HitBrand})

@@ -5,15 +5,9 @@ import (
 	"strings"
 )
 
-// Env returns the value of SALEH_<name>, falling back to QURANIFY_<name> so
-// existing quranify environments keep working.
+// Env returns the value of QURANIFY_<name>.
 func Env(name string) (string, bool) {
-	for _, prefix := range []string{"SALEH_", "QURANIFY_"} {
-		if v, ok := os.LookupEnv(prefix + name); ok {
-			return v, true
-		}
-	}
-	return "", false
+	return os.LookupEnv("QURANIFY_" + name)
 }
 
 // Truthy interprets a flag value: 0/false/no/off/tidak/n are false, anything
@@ -26,7 +20,7 @@ func Truthy(raw string) bool {
 	return true
 }
 
-// EnvFlag reads a boolean SALEH_<name> variable.
+// EnvFlag reads a boolean QURANIFY_<name> variable.
 func EnvFlag(name string) (value, ok bool) {
 	raw, ok := Env(name)
 	if !ok {

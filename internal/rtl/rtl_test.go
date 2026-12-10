@@ -74,7 +74,7 @@ func TestWrapAndFormat(t *testing.T) {
 }
 
 func TestResolve(t *testing.T) {
-	env := map[string]string{"SALEH_RTL": "auto", "TERM_PROGRAM": "ghostty", "SALEH_HARAKAT": "0"}
+	env := map[string]string{"QURANIFY_RTL": "auto", "TERM_PROGRAM": "ghostty", "QURANIFY_HARAKAT": "0"}
 	o := Resolve(Overrides{}, func(k string) string { return env[k] }, config.Default())
 	if o.Mode != Auto || !o.Shaping || o.Harakat || o.Script != Simple {
 		t.Fatalf("%+v", o)

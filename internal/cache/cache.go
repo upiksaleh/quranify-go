@@ -1,4 +1,4 @@
-// Package cache stores downloaded metadata on disk so saleh keeps working
+// Package cache stores downloaded metadata on disk so quranify keeps working
 // offline. Entries are revalidated with ETag / Last-Modified once their TTL
 // expires, and a stale copy is served when the network is unavailable.
 package cache
@@ -73,7 +73,7 @@ func Path(name string) string {
 	return filepath.Join(Dir(), clean)
 }
 
-// Offline reports whether SALEH_OFFLINE is set.
+// Offline reports whether QURANIFY_OFFLINE is set.
 func Offline() bool {
 	v, ok := config.EnvFlag("OFFLINE")
 	return ok && v
@@ -203,7 +203,7 @@ func WriteJSON(name string, v any) error {
 	return config.WriteFileAtomic(Path(name), raw, 0o644)
 }
 
-// Entry describes a cached file for "saleh cache".
+// Entry describes a cached file for "quranify cache".
 type Entry struct {
 	Name      string
 	Size      int64

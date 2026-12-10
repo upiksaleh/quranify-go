@@ -32,7 +32,7 @@ func TestParse(t *testing.T) {
 
 func TestStoreUsesLocalBundle(t *testing.T) {
 	dir := t.TempDir()
-	t.Setenv("SALEH_CONFIG_DIR", t.TempDir())
+	t.Setenv("QURANIFY_CONFIG_DIR", t.TempDir())
 	var b strings.Builder
 	for s := 1; s <= 114; s++ {
 		for a := 1; a <= 60; a++ {
@@ -44,8 +44,8 @@ func TestStoreUsesLocalBundle(t *testing.T) {
 	mustWrite(t, srcDir+"/tanzil-id.indonesian.txt", b.String())
 	st := &Store{}
 	st.AddRoot(dir)
-	t.Setenv("SALEH_OFFLINE", "1")
-	t.Setenv("SALEH_CACHE_DIR", t.TempDir())
+	t.Setenv("QURANIFY_OFFLINE", "1")
+	t.Setenv("QURANIFY_CACHE_DIR", t.TempDir())
 	v, err := st.Surah(context.Background(), 2, "simple")
 	if err != nil || len(v) != 60 || v[0].Arabic != "v2.1" || v[0].ID != "v2.1" || v[0].EN != "" {
 		t.Fatalf("%v %v", len(v), err)

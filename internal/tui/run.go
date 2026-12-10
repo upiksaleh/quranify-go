@@ -14,7 +14,7 @@ const frameInterval = 120 * time.Millisecond
 func Run(o Options) error {
 	m := New(o)
 	opts := []tea.ProgramOption{tea.WithAltScreen(), tea.WithMouseAllMotion()}
-	if os.Getenv("SALEH_TUI_INPUT") == "none" {
+	if os.Getenv("QURANIFY_TUI_INPUT") == "none" {
 		opts = append(opts, tea.WithInput(nil))
 	}
 	p := tea.NewProgram(m, opts...)
