@@ -173,6 +173,7 @@ func (a *app) newRootCmd() *cobra.Command {
 		a.readCmd(),
 		a.playCmd(),
 		a.playQuranifyCmd(),
+		a.themesCmd(),
 	)
 	root.InitDefaultHelpCmd()
 	root.InitDefaultCompletionCmd()
