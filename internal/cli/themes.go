@@ -40,7 +40,7 @@ func (a *app) themesCmd() *cobra.Command {
 				if t.IsCustom() {
 					src = i18n.T("themes.custom")
 				}
-				a.printf("  %s %-16s %-18s %s %-7s %s\n", on, t.ID, t.Name, t.Kind.Icon(), t.Kind.Label(), src)
+				a.printf("  %s %-16s %-18s %s %-6s %s\n", on, t.ID, t.Name, t.Kind.Icon(), t.Kind.Label(), src)
 			}
 			a.println()
 			a.println(i18n.T("themes.folder", dir))
