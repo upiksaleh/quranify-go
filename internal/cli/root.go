@@ -10,6 +10,8 @@ import (
 	"os/signal"
 	"strings"
 	"syscall"
+	"unicode"
+	"unicode/utf8"
 
 	"github.com/spf13/cobra"
 
@@ -89,7 +91,7 @@ func Execute(args []string) int {
 	a.stdout, a.stderr = os.Stdout, os.Stderr
 	s, err := config.Load()
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "saleh:", err)
+		fmt.Fprintln(os.Stderr, errLine(err.Error()))
 	}
 	a.settings = s
 	i18n.Set(initialLang(args, s))
@@ -104,11 +106,11 @@ func Execute(args []string) int {
 	var ee *exitError
 	if errors.As(err, &ee) {
 		if msg := ee.Error(); msg != "" {
-			fmt.Fprintln(os.Stderr, "saleh:", msg)
+			fmt.Fprintln(os.Stderr, errLine(msg))
 		}
 		return ee.code
 	}
-	fmt.Fprintln(os.Stderr, "saleh:", err)
+	fmt.Fprintln(os.Stderr, errLine(err.Error()))
 	return ExitUsage
 }
 
@@ -270,4 +272,15 @@ func localizeTemplate(t string) string {
 		t = strings.ReplaceAll(t, pairs[i], i18n.T(pairs[i+1]))
 	}
 	return t
+}
+
+// errLine prints an error starting with a capital letter, the way the
+// original tool reports failures.
+func errLine(msg string) string {
+	msg = strings.TrimSpace(msg)
+	r, size := utf8.DecodeRuneInString(msg)
+	if size == 0 {
+		return msg
+	}
+	return string(unicode.ToUpper(r)) + msg[size:]
 }
