@@ -39,6 +39,8 @@ type Options struct {
 	Validate func([]byte) error
 	// Header adds request headers.
 	Header http.Header
+	// Before is called before each network request (for rate limiting).
+	Before func()
 }
 
 // Info describes where data came from.
@@ -125,6 +127,9 @@ func Fetch(ctx context.Context, name, rawURL string, opt Options) ([]byte, Info,
 		timeout = 60 * time.Second
 	}
 	resp, err := httpx.Do(ctx, timeout, func(c context.Context) (*http.Request, error) {
+		if opt.Before != nil {
+			opt.Before()
+		}
 		req, err := httpx.NewRequest(c, http.MethodGet, rawURL, nil)
 		if err != nil {
 			return nil, err
