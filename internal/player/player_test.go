@@ -91,7 +91,7 @@ func TestFindLocal(t *testing.T) {
 	dir := filepath.Join(root, "audio", "123_7_old-name")
 	os.MkdirAll(dir, 0o755)
 	os.WriteFile(filepath.Join(dir, "001.mp3"), []byte("x"), 0o644)
-	if p, ok := FindLocal(root, r, m, 1); !ok || !strings.HasSuffix(p, "123_7_old-name/001.mp3") {
+	if p, ok := FindLocal(root, r, m, 1); !ok || !strings.HasSuffix(p, filepath.Join("123_7_old-name", "001.mp3")) {
 		t.Fatalf("FindLocal: %q", p)
 	}
 	tr, err := ResolveTrack(r, m, 2, root)
