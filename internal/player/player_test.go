@@ -2,6 +2,7 @@ package player
 
 import (
 	"encoding/binary"
+	"errors"
 	"math"
 	"os"
 	"os/exec"
@@ -169,5 +170,17 @@ func TestEngineWithMPV(t *testing.T) {
 	}
 	if st := e.Status(); st.State != Stopped {
 		t.Fatalf("expected stop at end, got %+v", st)
+	}
+}
+
+func TestOfflineRefusesStreams(t *testing.T) {
+	t.Setenv("SALEH_OFFLINE", "1")
+	e := NewEngine("", "null", 50)
+	defer e.Close()
+	if err := e.Play("https://server.example/001.mp3", 0, false); !errors.Is(err, ErrOfflineStream) {
+		t.Fatalf("Play(remote) offline = %v", err)
+	}
+	if !IsRemote("HTTPS://x/y.mp3") || IsRemote("/home/u/001.mp3") {
+		t.Fatal("IsRemote")
 	}
 }

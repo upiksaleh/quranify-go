@@ -10,6 +10,7 @@ import (
 	"github.com/spf13/cobra"
 	"golang.org/x/term"
 
+	"github.com/ohp1x/saleh/internal/cache"
 	"github.com/ohp1x/saleh/internal/config"
 	"github.com/ohp1x/saleh/internal/download"
 	"github.com/ohp1x/saleh/internal/httpx"
@@ -246,6 +247,9 @@ func (a *app) runDownload(cmd *cobra.Command, o downloadOpts) error {
 	jobs = download.Dedup(jobs)
 	if len(jobs) == 0 {
 		return failErr("download.nothing")
+	}
+	if cache.Offline() {
+		return failErr("download.offline")
 	}
 	a.println(i18n.T("download.start", len(jobs), filepath.Join(out, "audio"), workers))
 	p := newProgress(a, jobs)

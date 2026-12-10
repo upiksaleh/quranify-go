@@ -3,8 +3,10 @@ package player
 import (
 	"context"
 	"errors"
+	"strings"
 	"sync"
 
+	"github.com/ohp1x/saleh/internal/cache"
 	"github.com/ohp1x/saleh/internal/i18n"
 	"github.com/ohp1x/saleh/internal/policy"
 )
@@ -141,11 +143,28 @@ func (e *Engine) closeSession() {
 	}
 }
 
+type offlineStreamError struct{}
+
+func (offlineStreamError) Error() string { return i18n.T("player.offlineStream") }
+
+// ErrOfflineStream is returned by Play for remote media in offline mode.
+var ErrOfflineStream error = offlineStreamError{}
+
+// IsRemote reports whether media is a network URL rather than a local file.
+func IsRemote(media string) bool {
+	l := strings.ToLower(media)
+	return strings.HasPrefix(l, "http://") || strings.HasPrefix(l, "https://")
+}
+
 // Play loads media from start seconds. Quranify media is refused unless
-// allowQuranify is set, and then always streams through mpv.
+// allowQuranify is set, and then always streams through mpv. In offline mode
+// only local files play.
 func (e *Engine) Play(media string, start float64, allowQuranify bool) error {
 	if err := policy.CheckPlayable(media, allowQuranify); err != nil {
 		return err
+	}
+	if cache.Offline() && IsRemote(media) {
+		return ErrOfflineStream
 	}
 	e.mu.Lock()
 	defer e.mu.Unlock()
