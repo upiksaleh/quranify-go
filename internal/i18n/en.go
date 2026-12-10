@@ -140,7 +140,7 @@ var en = map[string]string{
 	"mp3quran.ambiguous":            "%q matches %d reciters; be more specific or use an id:",
 	"mp3quran.complete":             "complete",
 	"mp3quran.loadFailed":           "could not load the MP3Quran catalog",
-	"mp3quran.moshafAuto":           "%s: using moshaf %d (%s, %d surahs). %d other moshaf(s) exist; use --moshaf ID or --all-moshafs.",
+	"mp3quran.moshafAuto":           "%s: automatically picked moshaf %d (%s, %d surahs). %d other moshaf(s) exist; use --moshaf ID or --all-moshafs.",
 	"mp3quran.moshafChoose":         "%s has %d moshafs. Pick one with --moshaf ID or use --all-moshafs:",
 	"mp3quran.moshafMissing":        "%s: moshaf %s not found. Available: %s.",
 	"mp3quran.noMatch":              "No MP3Quran reciter matches %q.",

@@ -140,7 +140,7 @@ var id = map[string]string{
 	"mp3quran.ambiguous":            "%q cocok dengan %d qari; perjelas atau pakai id:",
 	"mp3quran.complete":             "lengkap",
 	"mp3quran.loadFailed":           "gagal memuat katalog MP3Quran",
-	"mp3quran.moshafAuto":           "%s: memakai moshaf %d (%s, %d surah). Ada %d moshaf lain; gunakan --moshaf ID atau --all-moshafs.",
+	"mp3quran.moshafAuto":           "%s: otomatis memilih moshaf %d (%s, %d surah). Ada %d moshaf lain; gunakan --moshaf ID atau --all-moshafs.",
 	"mp3quran.moshafChoose":         "%s punya %d moshaf. Pilih dengan --moshaf ID atau gunakan --all-moshafs:",
 	"mp3quran.moshafMissing":        "%s: moshaf %s tidak ditemukan. Yang tersedia: %s.",
 	"mp3quran.noMatch":              "Tidak ada reciter MP3Quran yang cocok dengan %q.",
