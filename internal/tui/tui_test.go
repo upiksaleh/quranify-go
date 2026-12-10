@@ -89,7 +89,9 @@ func testModel(t *testing.T) *Model {
 				SurahList: []quranify.SurahEntry{{SurahID: 5001, SurahNumber: 1}}}}},
 			{ID: 1009, Name: "Reciter 1009", Access: "no_audio"},
 		},
-		Surahs: []quranify.Surah{{ID: 1, NameArabic: "الفاتحة", Transliteration: "Al-Fatihah", Translation: "The Opening", RevelationType: "Meccan", TotalVerses: 7}},
+		Surahs: []quranify.Surah{{ID: 1, NameArabic: "الفاتحة", Transliteration: "Al-Fatihah", Translation: "The Opening", RevelationType: "Meccan", TotalVerses: 7},
+			{ID: 2, NameArabic: "البقرة", Transliteration: "Al-Baqarah", Translation: "The Cow", RevelationType: "Medinan", TotalVerses: 286},
+			{ID: 3, NameArabic: "آل عمران", Transliteration: "Ali 'Imran", Translation: "Family of Imran", RevelationType: "Medinan", TotalVerses: 200}},
 		SurahCollections: []quranify.SurahCollection{{Slug: "sleep-mode", Title: "Sleep Mode", TrackCount: 1,
 			Tracks: []quranify.CollectionTrack{{Title: "Al-Mulk", SurahNumber: 67, ReciterID: 92, ReciterName: "Yasser Al-Dosari"}}}},
 	}
@@ -158,5 +160,28 @@ func TestKeysAndLanguage(t *testing.T) {
 	m.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune("L")})
 	if i18n.Current() != i18n.EN {
 		t.Fatal("L must switch back to English")
+	}
+}
+
+func TestMouseClicksTabs(t *testing.T) {
+	m := testModel(t)
+	m.mouse = true
+	top := render(t, m, 100, 30)[0]
+	x := width(top[:strings.Index(top, "3 Surah")]) + 2
+	for _, a := range []tea.MouseAction{tea.MouseActionPress, tea.MouseActionRelease} {
+		m.Update(tea.MouseMsg{X: x, Y: 0, Button: tea.MouseButtonLeft, Action: a})
+	}
+	if m.sec != SecSurah {
+		t.Fatalf("click on the Surah tab: section = %v", m.sec)
+	}
+	lines := render(t, m, 100, 30)
+	for y, l := range lines {
+		if x := strings.Index(l, "Al-Baqarah"); x >= 0 {
+			m.Update(tea.MouseMsg{X: width(l[:x]), Y: y, Button: tea.MouseButtonLeft, Action: tea.MouseActionPress})
+			break
+		}
+	}
+	if b := m.b(BSurList); b.List.Sel != 1 || m.surSelected() != 2 {
+		t.Fatalf("click on Al-Baqarah: selected row %d, surah %d", b.List.Sel, m.surSelected())
 	}
 }
