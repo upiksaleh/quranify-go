@@ -70,6 +70,7 @@ type globals struct {
 	noMouse         bool
 	noMediaControls bool
 	theme           string
+	overrides       rtl.Overrides
 
 	settings config.Settings
 	rtl      rtl.Options
@@ -153,6 +154,9 @@ func (a *app) newRootCmd() *cobra.Command {
 			return a.setup(cmd)
 		},
 	}
+	rootTUI := &tuiOpts{}
+	root.RunE = func(*cobra.Command, []string) error { return a.runTUI(rootTUI) }
+	a.tuiFlags(root, rootTUI)
 	root.SetVersionTemplate("{{.Version}}\n")
 	f := root.PersistentFlags()
 	f.StringVar(&a.lang, "ui-lang", "", i18n.T("flag.lang"))
@@ -175,6 +179,7 @@ func (a *app) newRootCmd() *cobra.Command {
 		a.playQuranifyCmd(),
 		a.themesCmd(),
 		a.cacheCmd(),
+		a.tuiCmd(),
 	)
 	root.InitDefaultHelpCmd()
 	root.InitDefaultCompletionCmd()
@@ -238,6 +243,7 @@ func (a *app) setup(cmd *cobra.Command) error {
 		}
 		o.Marker = &m
 	}
+	a.overrides = o
 	a.rtl = rtl.Resolve(o, os.Getenv, a.settings)
 	theme.InitFromEnv(os.Getenv)
 	cmd.SetOut(a.stdout)
