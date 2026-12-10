@@ -2,13 +2,22 @@
 package cli
 
 import (
+	"context"
 	"errors"
 	"fmt"
+	"io"
 	"os"
+	"os/signal"
+	"strings"
+	"syscall"
 
 	"github.com/spf13/cobra"
 
 	"github.com/ohp1x/saleh/internal/buildinfo"
+	"github.com/ohp1x/saleh/internal/config"
+	"github.com/ohp1x/saleh/internal/i18n"
+	"github.com/ohp1x/saleh/internal/rtl"
+	"github.com/ohp1x/saleh/internal/theme"
 )
 
 // Exit codes.
@@ -25,23 +34,76 @@ type exitError struct {
 	err  error
 }
 
-func (e *exitError) Error() string { return e.err.Error() }
+func (e *exitError) Error() string {
+	if e.err == nil {
+		return ""
+	}
+	return e.err.Error()
+}
 func (e *exitError) Unwrap() error { return e.err }
 
 func withCode(code int, err error) error { return &exitError{code: code, err: err} }
 
+// silent ends a command with a code after it has already reported the problem.
+func silent(code int) error { return &exitError{code: code} }
+
+func usageErr(key string, args ...any) error {
+	return withCode(ExitUsage, errors.New(i18n.T(key, args...)))
+}
+
+func failErr(key string, args ...any) error {
+	return withCode(ExitError, errors.New(i18n.T(key, args...)))
+}
+
+func failWrap(key string, err error) error {
+	return withCode(ExitError, fmt.Errorf("%s: %w", i18n.T(key), err))
+}
+
+// globals are the options shared by every command.
+type globals struct {
+	lang            string
+	offline         bool
+	noRTLShaping    bool
+	arabicScript    string
+	noHarakat       bool
+	ayahMarker      string
+	noMouse         bool
+	noMediaControls bool
+	theme           string
+
+	settings config.Settings
+	rtl      rtl.Options
+	stdout   io.Writer
+	stderr   io.Writer
+}
+
+// app is the state of one CLI invocation.
+type app struct {
+	globals
+}
+
 // Execute runs the CLI and returns the process exit code.
 func Execute(args []string) int {
-	root := newRootCmd()
+	a := &app{}
+	a.stdout, a.stderr = os.Stdout, os.Stderr
+	s, err := config.Load()
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "saleh:", err)
+	}
+	a.settings = s
+	i18n.Set(initialLang(args, s))
+	root := a.newRootCmd()
 	root.SetArgs(args)
-	err := root.Execute()
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	err = root.ExecuteContext(ctx)
 	if err == nil {
 		return ExitOK
 	}
 	var ee *exitError
 	if errors.As(err, &ee) {
-		if ee.err != nil && ee.err.Error() != "" {
-			fmt.Fprintln(os.Stderr, "saleh:", ee.err)
+		if msg := ee.Error(); msg != "" {
+			fmt.Fprintln(os.Stderr, "saleh:", msg)
 		}
 		return ee.code
 	}
@@ -49,13 +111,150 @@ func Execute(args []string) int {
 	return ExitUsage
 }
 
-func newRootCmd() *cobra.Command {
+// initialLang picks the interface language before the command tree is
+// built, so help text is translated too: --ui-lang, SALEH_LANG, then settings.
+func initialLang(args []string, s config.Settings) i18n.Lang {
+	for i, arg := range args {
+		if arg == "--" {
+			break
+		}
+		if v, ok := strings.CutPrefix(arg, "--ui-lang="); ok {
+			if l, ok := i18n.Parse(v); ok {
+				return l
+			}
+		}
+		if arg == "--ui-lang" && i+1 < len(args) {
+			if l, ok := i18n.Parse(args[i+1]); ok {
+				return l
+			}
+		}
+	}
+	if v, ok := config.Env("LANG"); ok {
+		if l, ok := i18n.Parse(v); ok {
+			return l
+		}
+	}
+	if l, ok := i18n.Parse(s.UILang); ok {
+		return l
+	}
+	return i18n.EN
+}
+
+func (a *app) newRootCmd() *cobra.Command {
 	root := &cobra.Command{
 		Use:           "saleh",
-		Short:         "Browse, stream, download and read the Quran in your terminal",
+		Short:         i18n.T("cmd.root.short"),
+		Long:          i18n.T("cmd.root.long"),
+		Example:       i18n.T("cmd.root.examples"),
 		Version:       buildinfo.String(),
 		SilenceUsage:  true,
 		SilenceErrors: true,
+		PersistentPreRunE: func(cmd *cobra.Command, _ []string) error {
+			return a.setup(cmd)
+		},
 	}
+	root.SetVersionTemplate("{{.Version}}\n")
+	f := root.PersistentFlags()
+	f.StringVar(&a.lang, "ui-lang", "", i18n.T("flag.lang"))
+	f.BoolVar(&a.offline, "offline", false, i18n.T("flag.offline"))
+	f.BoolVar(&a.noRTLShaping, "no-rtl-shaping", false, i18n.T("flag.noRTL"))
+	f.StringVar(&a.arabicScript, "arabic-script", "", i18n.T("flag.arabicScript"))
+	f.BoolVar(&a.noHarakat, "no-harakat", false, i18n.T("flag.noHarakat"))
+	f.StringVar(&a.ayahMarker, "ayah-marker", "", i18n.T("flag.ayahMarker"))
+	f.BoolVar(&a.noMouse, "no-mouse", false, i18n.T("flag.noMouse"))
+	f.BoolVar(&a.noMediaControls, "no-media-controls", false, i18n.T("flag.noMedia"))
+	f.StringVar(&a.theme, "theme", "", i18n.T("flag.theme"))
+	root.SetFlagErrorFunc(func(_ *cobra.Command, err error) error { return withCode(ExitUsage, err) })
+	root.AddCommand(
+		a.listQariCmd(),
+		a.listQuranifyCmd(),
+	)
+	root.InitDefaultHelpCmd()
+	root.InitDefaultCompletionCmd()
+	for _, c := range root.Commands() {
+		switch c.Name() {
+		case "help":
+			c.Short = i18n.T("cmd.help.short")
+		case "completion":
+			c.Short = i18n.T("cmd.completion.short")
+		}
+	}
+	if i18n.Current() != i18n.EN {
+		root.SetUsageTemplate(localizeTemplate(root.UsageTemplate()))
+	}
+	var addHelp func(c *cobra.Command)
+	addHelp = func(c *cobra.Command) {
+		if c.Flags().Lookup("help") == nil {
+			c.Flags().BoolP("help", "h", false, i18n.T("flag.helpFor", c.Name()))
+		}
+		for _, sub := range c.Commands() {
+			addHelp(sub)
+		}
+	}
+	addHelp(root)
+	root.Flags().BoolP("version", "v", false, i18n.T("flag.version"))
 	return root
+}
+
+// setup validates global flags and applies them.
+func (a *app) setup(cmd *cobra.Command) error {
+	if a.lang != "" {
+		l, ok := i18n.Parse(a.lang)
+		if !ok {
+			return usageErr("err.badLang", a.lang)
+		}
+		i18n.Set(l)
+	}
+	if a.offline {
+		_ = os.Setenv("SALEH_OFFLINE", "1")
+	}
+	var o rtl.Overrides
+	if a.noRTLShaping {
+		off := false
+		o.Shaping = &off
+	}
+	if a.arabicScript != "" {
+		s, ok := rtl.ParseScript(a.arabicScript)
+		if !ok {
+			return usageErr("err.badChoice", "--arabic-script", a.arabicScript, "simple, simple-clean, uthmani")
+		}
+		o.Script = &s
+	}
+	if a.noHarakat {
+		off := false
+		o.Harakat = &off
+	}
+	if a.ayahMarker != "" {
+		m, ok := rtl.ParseMarker(a.ayahMarker)
+		if !ok {
+			return usageErr("err.badChoice", "--ayah-marker", a.ayahMarker, "paren, ornament")
+		}
+		o.Marker = &m
+	}
+	a.rtl = rtl.Resolve(o, os.Getenv, a.settings)
+	theme.InitFromEnv(os.Getenv)
+	cmd.SetOut(a.stdout)
+	cmd.SetErr(a.stderr)
+	return nil
+}
+
+func (a *app) printf(format string, args ...any) { fmt.Fprintf(a.stdout, format, args...) }
+func (a *app) println(args ...any)               { fmt.Fprintln(a.stdout, args...) }
+func (a *app) warnf(format string, args ...any)  { fmt.Fprintf(a.stderr, format+"\n", args...) }
+
+func rule() string { return strings.Repeat("-", 72) }
+
+// localizeTemplate translates the section titles of cobra's usage template.
+func localizeTemplate(t string) string {
+	pairs := []string{
+		"Usage:", "usage.usage", "Aliases:", "usage.aliases", "Examples:", "usage.examples",
+		"Available Commands:", "usage.commands", "Additional Commands:", "usage.additional",
+		"Global Flags:", "usage.globalFlags", "Flags:", "usage.flags", "Additional help topics:", "usage.topics",
+		"[command]", "usage.commandWord", "[flags]", "usage.flagsWord",
+		"for more information about a command.", "usage.moreInfo", "Use \"", "usage.use",
+	}
+	for i := 0; i < len(pairs); i += 2 {
+		t = strings.ReplaceAll(t, pairs[i], i18n.T(pairs[i+1]))
+	}
+	return t
 }
